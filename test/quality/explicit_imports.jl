@@ -7,5 +7,5 @@ const NON_PUBLIC_QUALIFIED = (
 )
 
 test_explicit_imports(EulerLagrange;
-    no_implicit_imports = false,  # package still uses implicit `using`
+    no_implicit_imports = false,  # package uses implicit `using`
     all_qualified_accesses_are_public = (; ignore = NON_PUBLIC_QUALIFIED))
