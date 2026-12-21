@@ -15,6 +15,11 @@ fact loses exactly the reasoning that makes it worth keeping.
 
 ### Changed
 
+- Added `test/quality/explicit_imports.jl` using `ExplicitImports.test_explicit_imports` (with
+  `ExplicitImports = "1.15"` in `test/Project.toml`) and removed five unused explicit imports
+  (`StateVariable`, `AlgebraicVariable`, `FnType`, `Sym`, `_lode_default_v̄`) from
+  `src/EulerLagrange.jl`.
+
 - The `[compat]` floor of Aqua in `test/Project.toml` is raised from `0.8` to `0.8.14`. Test
   environment only: the CI Downgrade job resolves the root and test projects together at their
   lower bounds, and Aqua 0.8.0 to 0.8.13 read `TypeName.mt`, which Julia 1.12 does not have, so
