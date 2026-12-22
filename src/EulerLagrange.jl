@@ -1,16 +1,14 @@
 module EulerLagrange
 
-using GeometricBase: NullParameters, StateVariable, AlgebraicVariable
+using GeometricBase: NullParameters
 using LinearAlgebra
 using RuntimeGeneratedFunctions
 using Symbolics
-using Symbolics: FnType, Sym
 
 import GeometricBase: equations, functions, parameters
 import GeometricEquations: HODE, HODEProblem
 import GeometricEquations: LODE, LODEProblem, LDAE, LDAEProblem
 import GeometricEquations: ODE, ODEProblem
-import GeometricEquations: _lode_default_v̄
 
 RuntimeGeneratedFunctions.init(@__MODULE__)
 
