@@ -5,10 +5,12 @@
 Rewrite the anonymous function `code` built by `Symbolics.build_function` so that it takes a
 single `params` argument in place of one argument per entry of `params`.
 
-`symbolize` names the symbolic stand-in for parameter `k` as `kₚ`, so `build_function` emits a
-signature like `(ˍ₋out, t, X, V, Gₚ, mₚ)` and a body referring to `Gₚ` and `mₚ`. This returns
-the equivalent `(ˍ₋out, t, X, V, params)` with `params.G` and `params.m` in the body. When
-`params` is empty, only the `params` argument is appended.
+Callers pass `params...` as the last `length(params)` arguments to `build_function`, so the
+parameter arguments are taken from the last `length(params)` slots of the generated signature
+regardless of how `Symbolics` names them (for example `Gₚ`, `mₚ` or `__argₛᵧₘ…`). Those arguments
+are removed from the signature, replaced in the body by `params.k` for each key `k` of `params`,
+and a single trailing `params` argument is appended. When `params` is empty, only `params` is
+appended.
 
 This walks the expression rather than round-tripping it through `string` and `Meta.parse`. The
 generated code reaches ~1 MB for a matrix-valued quantity in 18 degrees of freedom, where the
@@ -18,11 +20,25 @@ function substitute_parameters(code, params)
     Meta.isexpr(code, :function, 2) && Meta.isexpr(code.args[1], :tuple) ||
         error("substitute_parameters expects `function (args...) ... end`, got $(repr(code))")
 
-    substitutions = Dict{Symbol, Expr}(Symbol("$(k)ₚ") => :(params.$k)
-    for k in keys(params))
+    all_args = code.args[1].args
+    nparams = length(params)
+    length(all_args) >= nparams ||
+        throw(ArgumentError(
+            "substitute_parameters expected at least $(nparams) argument(s) in the generated " *
+            "function, got $(length(all_args))"))
 
-    arguments = filter(a -> !(a isa Symbol && haskey(substitutions, a)), code.args[1].args)
+    param_args = all_args[(end - nparams + 1):end]
+    all(a -> a isa Symbol, param_args) ||
+        throw(ArgumentError(
+            "substitute_parameters expected plain symbol parameter arguments, got $(repr(param_args))"))
+
+    arguments = all_args[1:(end - nparams)]
     signature = Expr(:tuple, arguments..., :params)
+
+    isempty(param_args) && return Expr(:function, signature, code.args[2])
+
+    substitutions = Dict{Symbol, Expr}(
+        arg => :(params.$k) for (arg, k) in zip(param_args, keys(params)))
 
     return Expr(:function, signature, substitute_symbols(code.args[2], substitutions))
 end
