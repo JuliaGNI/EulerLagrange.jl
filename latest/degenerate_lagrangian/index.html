@@ -18,467 +18,677 @@ p₀ = ϑ(q₀, params)
 lprob = LODEProblem(lag_sys, tspan, tstep, q₀, p₀; parameters = params)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Geometric Equation Problem for Lagrangian Ordinary Differential Equation (LODE)
 
  with vector fields
-   ϑ = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xa061c933, 0x5bbfb3bd, 0x625b4a02, 0x4a676a17, 0x05a3eb5c), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+   ϑ = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x00776d1b, 0xe076494d, 0x93d8b20a, 0xbed576a0, 0xa14d7920), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (log)((getindex)(X, 2))
-                  var&quot;##cse_binding#2&quot; = (*)(2, (getindex)(X, 1))
-                  var&quot;##cse_binding#3&quot; = (/)(var&quot;##cse_binding#1&quot;, var&quot;##cse_binding#2&quot;)
-                  var&quot;##cse_binding#4&quot; = (log)((getindex)(X, 1))
-                  var&quot;##cse_binding#5&quot; = (*)(-1, var&quot;##cse_binding#4&quot;)
-                  var&quot;##cse_binding#6&quot; = (*)(2, (getindex)(X, 2))
-                  var&quot;##cse_binding#7&quot; = (/)(var&quot;##cse_binding#5&quot;, var&quot;##cse_binding#6&quot;)
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = var&quot;##cse_binding#3&quot;
-                          ˍ₋out[2] = var&quot;##cse_binding#7&quot;
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#2&quot; = 2
+                  local var&quot;##cse#3&quot; = var&quot;##cse#1&quot;[var&quot;##cse#2&quot;]
+                  local var&quot;##cse#4&quot; = (log)(var&quot;##cse#3&quot;)
+                  local var&quot;##cse#5&quot; = 1
+                  local var&quot;##cse#6&quot; = var&quot;##cse#1&quot;[var&quot;##cse#5&quot;]
+                  local var&quot;##cse#7&quot; = (*)(var&quot;##cse#2&quot;, var&quot;##cse#6&quot;)
+                  local var&quot;##cse#8&quot; = (/)(var&quot;##cse#4&quot;, var&quot;##cse#7&quot;)
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#9&quot; = -1
+                  local var&quot;##cse#10&quot; = (log)(var&quot;##cse#6&quot;)
+                  local var&quot;##cse#11&quot; = (*)(var&quot;##cse#9&quot;, var&quot;##cse#10&quot;)
+                  local var&quot;##cse#12&quot; = (*)(var&quot;##cse#2&quot;, var&quot;##cse#3&quot;)
+                  local var&quot;##cse#13&quot; = (/)(var&quot;##cse#11&quot;, var&quot;##cse#12&quot;)
+                  __miscₛᵧₘ3 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#8&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#13&quot;
+                              __miscₛᵧₘ2 = var&quot;##cse#0&quot;
+                          end)
               end
           end
       end))
-   f = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x54fef684, 0xea9a579a, 0x145ee0c6, 0x2b67df9a, 0x101f7617), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+   f = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x066b7c9a, 0x566cb74d, 0x6e9cdef8, 0xca07f2cb, 0x25ea4d58), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (*)(-1, (getindex)(V, 2))
-                  var&quot;##cse_binding#2&quot; = (*)((*)(2, (getindex)(X, 1)), (getindex)(X, 2))
-                  var&quot;##cse_binding#3&quot; = (/)(var&quot;##cse_binding#1&quot;, var&quot;##cse_binding#2&quot;)
-                  var&quot;##cse_binding#4&quot; = (*)(-1, params.a₁)
-                  var&quot;##cse_binding#5&quot; = (log)((getindex)(X, 2))
-                  var&quot;##cse_binding#6&quot; = (*)((*)(-1, (getindex)(V, 1)), var&quot;##cse_binding#5&quot;)
-                  var&quot;##cse_binding#7&quot; = (Base.literal_pow)(^, (getindex)(X, 1), (Val)(2))
-                  var&quot;##cse_binding#8&quot; = (*)(2, var&quot;##cse_binding#7&quot;)
-                  var&quot;##cse_binding#9&quot; = (/)(var&quot;##cse_binding#6&quot;, var&quot;##cse_binding#8&quot;)
-                  var&quot;##cse_binding#10&quot; = (*)(-1, params.b₁)
-                  var&quot;##cse_binding#11&quot; = (/)(var&quot;##cse_binding#10&quot;, (getindex)(X, 1))
-                  var&quot;##cse_binding#12&quot; = (+)((+)((+)(var&quot;##cse_binding#3&quot;, var&quot;##cse_binding#4&quot;), var&quot;##cse_binding#9&quot;), var&quot;##cse_binding#11&quot;)
-                  var&quot;##cse_binding#13&quot; = (*)(-1, params.b₂)
-                  var&quot;##cse_binding#14&quot; = (/)(var&quot;##cse_binding#13&quot;, (getindex)(X, 2))
-                  var&quot;##cse_binding#15&quot; = (/)((getindex)(V, 1), var&quot;##cse_binding#2&quot;)
-                  var&quot;##cse_binding#16&quot; = (*)(-1, params.a₂)
-                  var&quot;##cse_binding#17&quot; = (log)((getindex)(X, 1))
-                  var&quot;##cse_binding#18&quot; = (*)((getindex)(V, 2), var&quot;##cse_binding#17&quot;)
-                  var&quot;##cse_binding#19&quot; = (Base.literal_pow)(^, (getindex)(X, 2), (Val)(2))
-                  var&quot;##cse_binding#20&quot; = (*)(2, var&quot;##cse_binding#19&quot;)
-                  var&quot;##cse_binding#21&quot; = (/)(var&quot;##cse_binding#18&quot;, var&quot;##cse_binding#20&quot;)
-                  var&quot;##cse_binding#22&quot; = (+)((+)((+)(var&quot;##cse_binding#14&quot;, var&quot;##cse_binding#15&quot;), var&quot;##cse_binding#16&quot;), var&quot;##cse_binding#21&quot;)
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = var&quot;##cse_binding#12&quot;
-                          ˍ₋out[2] = var&quot;##cse_binding#22&quot;
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = -1
+                  local var&quot;##cse#2&quot; = params.a₁
+                  local var&quot;##cse#3&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#2&quot;)
+                  local var&quot;##cse#4&quot; = __argₛᵧₘ18443658412461785035
+                  local var&quot;##cse#5&quot; = 2
+                  local var&quot;##cse#6&quot; = var&quot;##cse#4&quot;[var&quot;##cse#5&quot;]
+                  local var&quot;##cse#7&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#6&quot;)
+                  local var&quot;##cse#8&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#9&quot; = 1
+                  local var&quot;##cse#10&quot; = var&quot;##cse#8&quot;[var&quot;##cse#9&quot;]
+                  local var&quot;##cse#11&quot; = var&quot;##cse#8&quot;[var&quot;##cse#5&quot;]
+                  local var&quot;##cse#12&quot; = (*)(var&quot;##cse#5&quot;, var&quot;##cse#10&quot;, var&quot;##cse#11&quot;)
+                  local var&quot;##cse#13&quot; = (/)(var&quot;##cse#7&quot;, var&quot;##cse#12&quot;)
+                  local var&quot;##cse#14&quot; = params.b₁
+                  local var&quot;##cse#15&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#14&quot;)
+                  local var&quot;##cse#16&quot; = (/)(var&quot;##cse#15&quot;, var&quot;##cse#10&quot;)
+                  local var&quot;##cse#17&quot; = var&quot;##cse#4&quot;[var&quot;##cse#9&quot;]
+                  local var&quot;##cse#18&quot; = (log)(var&quot;##cse#11&quot;)
+                  local var&quot;##cse#19&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#17&quot;, var&quot;##cse#18&quot;)
+                  local var&quot;##cse#20&quot; = (Base.literal_pow)(^, var&quot;##cse#10&quot;, (Val)(2))
+                  local var&quot;##cse#21&quot; = (*)(var&quot;##cse#5&quot;, var&quot;##cse#20&quot;)
+                  local var&quot;##cse#22&quot; = (/)(var&quot;##cse#19&quot;, var&quot;##cse#21&quot;)
+                  local var&quot;##cse#23&quot; = (+)(var&quot;##cse#3&quot;, var&quot;##cse#13&quot;, var&quot;##cse#16&quot;, var&quot;##cse#22&quot;)
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#24&quot; = params.a₂
+                  local var&quot;##cse#25&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#24&quot;)
+                  local var&quot;##cse#26&quot; = (/)(var&quot;##cse#17&quot;, var&quot;##cse#12&quot;)
+                  local var&quot;##cse#27&quot; = params.b₂
+                  local var&quot;##cse#28&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#27&quot;)
+                  local var&quot;##cse#29&quot; = (/)(var&quot;##cse#28&quot;, var&quot;##cse#11&quot;)
+                  local var&quot;##cse#30&quot; = (log)(var&quot;##cse#10&quot;)
+                  local var&quot;##cse#31&quot; = (*)(var&quot;##cse#6&quot;, var&quot;##cse#30&quot;)
+                  local var&quot;##cse#32&quot; = (Base.literal_pow)(^, var&quot;##cse#11&quot;, (Val)(2))
+                  local var&quot;##cse#33&quot; = (*)(var&quot;##cse#5&quot;, var&quot;##cse#32&quot;)
+                  local var&quot;##cse#34&quot; = (/)(var&quot;##cse#31&quot;, var&quot;##cse#33&quot;)
+                  local var&quot;##cse#35&quot; = (+)(var&quot;##cse#25&quot;, var&quot;##cse#26&quot;, var&quot;##cse#29&quot;, var&quot;##cse#34&quot;)
+                  __miscₛᵧₘ3 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#23&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#35&quot;
+                              __miscₛᵧₘ2 = var&quot;##cse#0&quot;
+                          end)
               end
           end
       end))
-   g = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :Λ, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x686d134a, 0x52c6fe44, 0xf3f74379, 0xa11cbc94, 0xf50effab), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+   g = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ8275556735231367177, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x910232d4, 0x53bf201c, 0x4b08da15, 0xa258e2dd, 0x3862eeb9), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (*)(-1, (getindex)(V, 2))
-                  var&quot;##cse_binding#2&quot; = (*)((*)(2, (getindex)(X, 1)), (getindex)(X, 2))
-                  var&quot;##cse_binding#3&quot; = (/)(var&quot;##cse_binding#1&quot;, var&quot;##cse_binding#2&quot;)
-                  var&quot;##cse_binding#4&quot; = (log)((getindex)(X, 2))
-                  var&quot;##cse_binding#5&quot; = (*)((*)(-1, (getindex)(V, 1)), var&quot;##cse_binding#4&quot;)
-                  var&quot;##cse_binding#6&quot; = (Base.literal_pow)(^, (getindex)(X, 1), (Val)(2))
-                  var&quot;##cse_binding#7&quot; = (*)(2, var&quot;##cse_binding#6&quot;)
-                  var&quot;##cse_binding#8&quot; = (/)(var&quot;##cse_binding#5&quot;, var&quot;##cse_binding#7&quot;)
-                  var&quot;##cse_binding#9&quot; = (+)(var&quot;##cse_binding#3&quot;, var&quot;##cse_binding#8&quot;)
-                  var&quot;##cse_binding#10&quot; = (/)((getindex)(V, 1), var&quot;##cse_binding#2&quot;)
-                  var&quot;##cse_binding#11&quot; = (log)((getindex)(X, 1))
-                  var&quot;##cse_binding#12&quot; = (*)((getindex)(V, 2), var&quot;##cse_binding#11&quot;)
-                  var&quot;##cse_binding#13&quot; = (Base.literal_pow)(^, (getindex)(X, 2), (Val)(2))
-                  var&quot;##cse_binding#14&quot; = (*)(2, var&quot;##cse_binding#13&quot;)
-                  var&quot;##cse_binding#15&quot; = (/)(var&quot;##cse_binding#12&quot;, var&quot;##cse_binding#14&quot;)
-                  var&quot;##cse_binding#16&quot; = (+)(var&quot;##cse_binding#10&quot;, var&quot;##cse_binding#15&quot;)
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = var&quot;##cse_binding#9&quot;
-                          ˍ₋out[2] = var&quot;##cse_binding#16&quot;
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = -1
+                  local var&quot;##cse#2&quot; = __argₛᵧₘ18443658412461785035
+                  local var&quot;##cse#3&quot; = 2
+                  local var&quot;##cse#4&quot; = var&quot;##cse#2&quot;[var&quot;##cse#3&quot;]
+                  local var&quot;##cse#5&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#4&quot;)
+                  local var&quot;##cse#6&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#7&quot; = 1
+                  local var&quot;##cse#8&quot; = var&quot;##cse#6&quot;[var&quot;##cse#7&quot;]
+                  local var&quot;##cse#9&quot; = var&quot;##cse#6&quot;[var&quot;##cse#3&quot;]
+                  local var&quot;##cse#10&quot; = (*)(var&quot;##cse#3&quot;, var&quot;##cse#8&quot;, var&quot;##cse#9&quot;)
+                  local var&quot;##cse#11&quot; = (/)(var&quot;##cse#5&quot;, var&quot;##cse#10&quot;)
+                  local var&quot;##cse#12&quot; = var&quot;##cse#2&quot;[var&quot;##cse#7&quot;]
+                  local var&quot;##cse#13&quot; = (log)(var&quot;##cse#9&quot;)
+                  local var&quot;##cse#14&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#12&quot;, var&quot;##cse#13&quot;)
+                  local var&quot;##cse#15&quot; = (Base.literal_pow)(^, var&quot;##cse#8&quot;, (Val)(2))
+                  local var&quot;##cse#16&quot; = (*)(var&quot;##cse#3&quot;, var&quot;##cse#15&quot;)
+                  local var&quot;##cse#17&quot; = (/)(var&quot;##cse#14&quot;, var&quot;##cse#16&quot;)
+                  local var&quot;##cse#18&quot; = (+)(var&quot;##cse#11&quot;, var&quot;##cse#17&quot;)
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#19&quot; = (/)(var&quot;##cse#12&quot;, var&quot;##cse#10&quot;)
+                  local var&quot;##cse#20&quot; = (log)(var&quot;##cse#8&quot;)
+                  local var&quot;##cse#21&quot; = (*)(var&quot;##cse#4&quot;, var&quot;##cse#20&quot;)
+                  local var&quot;##cse#22&quot; = (Base.literal_pow)(^, var&quot;##cse#9&quot;, (Val)(2))
+                  local var&quot;##cse#23&quot; = (*)(var&quot;##cse#3&quot;, var&quot;##cse#22&quot;)
+                  local var&quot;##cse#24&quot; = (/)(var&quot;##cse#21&quot;, var&quot;##cse#23&quot;)
+                  local var&quot;##cse#25&quot; = (+)(var&quot;##cse#19&quot;, var&quot;##cse#24&quot;)
+                  __miscₛᵧₘ3 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#18&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#25&quot;
+                              __miscₛᵧₘ2 = var&quot;##cse#0&quot;
+                          end)
               end
           end
       end))
 
- Lagrangian: L = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xb17095a9, 0xd0215725, 0xbc6afeff, 0x42323094, 0xf7b14428), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:209 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:210 =#</span>
+ Lagrangian: L = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x3f755ab5, 0x1fce2d20, 0x5c155ae5, 0xe87cabdb, 0x0ed841f1), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:251 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:252 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (log)((getindex)(X, 1))
-                  var&quot;##cse_binding#2&quot; = (*)((*)(-1, (getindex)(V, 2)), var&quot;##cse_binding#1&quot;)
-                  var&quot;##cse_binding#3&quot; = (*)(2, (getindex)(X, 2))
-                  var&quot;##cse_binding#4&quot; = (/)(var&quot;##cse_binding#2&quot;, var&quot;##cse_binding#3&quot;)
-                  var&quot;##cse_binding#5&quot; = (*)((*)(-1, (getindex)(X, 1)), params.a₁)
-                  var&quot;##cse_binding#6&quot; = (*)((*)(-1, (getindex)(X, 2)), params.a₂)
-                  var&quot;##cse_binding#7&quot; = (log)((getindex)(X, 2))
-                  var&quot;##cse_binding#8&quot; = (*)((*)(-1, params.b₂), var&quot;##cse_binding#7&quot;)
-                  var&quot;##cse_binding#9&quot; = (*)((*)(-1, params.b₁), var&quot;##cse_binding#1&quot;)
-                  var&quot;##cse_binding#10&quot; = (*)((getindex)(V, 1), var&quot;##cse_binding#7&quot;)
-                  var&quot;##cse_binding#11&quot; = (*)(2, (getindex)(X, 1))
-                  var&quot;##cse_binding#12&quot; = (/)(var&quot;##cse_binding#10&quot;, var&quot;##cse_binding#11&quot;)
-                  var&quot;##cse_binding#13&quot; = (+)((+)((+)((+)((+)(var&quot;##cse_binding#4&quot;, var&quot;##cse_binding#5&quot;), var&quot;##cse_binding#6&quot;), var&quot;##cse_binding#8&quot;), var&quot;##cse_binding#9&quot;), var&quot;##cse_binding#12&quot;)
-                  var&quot;##cse_binding#13&quot;
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ18443658412461785035
+                  local var&quot;##cse#1&quot; = 1
+                  local var&quot;##cse#2&quot; = var&quot;##cse#0&quot;[var&quot;##cse#1&quot;]
+                  local var&quot;##cse#3&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#4&quot; = 2
+                  local var&quot;##cse#5&quot; = var&quot;##cse#3&quot;[var&quot;##cse#4&quot;]
+                  local var&quot;##cse#6&quot; = (log)(var&quot;##cse#5&quot;)
+                  local var&quot;##cse#7&quot; = (*)(var&quot;##cse#2&quot;, var&quot;##cse#6&quot;)
+                  local var&quot;##cse#8&quot; = var&quot;##cse#3&quot;[var&quot;##cse#1&quot;]
+                  local var&quot;##cse#9&quot; = (*)(var&quot;##cse#4&quot;, var&quot;##cse#8&quot;)
+                  local var&quot;##cse#10&quot; = (/)(var&quot;##cse#7&quot;, var&quot;##cse#9&quot;)
+                  local var&quot;##cse#11&quot; = -1
+                  local var&quot;##cse#12&quot; = var&quot;##cse#0&quot;[var&quot;##cse#4&quot;]
+                  local var&quot;##cse#13&quot; = (log)(var&quot;##cse#8&quot;)
+                  local var&quot;##cse#14&quot; = (*)(var&quot;##cse#11&quot;, var&quot;##cse#12&quot;, var&quot;##cse#13&quot;)
+                  local var&quot;##cse#15&quot; = (*)(var&quot;##cse#4&quot;, var&quot;##cse#5&quot;)
+                  local var&quot;##cse#16&quot; = (/)(var&quot;##cse#14&quot;, var&quot;##cse#15&quot;)
+                  local var&quot;##cse#17&quot; = params.a₁
+                  local var&quot;##cse#18&quot; = (*)(var&quot;##cse#11&quot;, var&quot;##cse#8&quot;, var&quot;##cse#17&quot;)
+                  local var&quot;##cse#19&quot; = params.a₂
+                  local var&quot;##cse#20&quot; = (*)(var&quot;##cse#11&quot;, var&quot;##cse#5&quot;, var&quot;##cse#19&quot;)
+                  local var&quot;##cse#21&quot; = params.b₁
+                  local var&quot;##cse#22&quot; = (*)(var&quot;##cse#11&quot;, var&quot;##cse#21&quot;, var&quot;##cse#13&quot;)
+                  local var&quot;##cse#23&quot; = params.b₂
+                  local var&quot;##cse#24&quot; = (*)(var&quot;##cse#11&quot;, var&quot;##cse#23&quot;, var&quot;##cse#6&quot;)
+                  local var&quot;##cse#25&quot; = (+)(var&quot;##cse#10&quot;, var&quot;##cse#16&quot;, var&quot;##cse#18&quot;, var&quot;##cse#20&quot;, var&quot;##cse#22&quot;, var&quot;##cse#24&quot;)
               end
           end
       end))
 
  Invariants: 
-   (h = EulerLagrange.var&quot;#111#112&quot;{@NamedTuple{L::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xb17095a9, 0xd0215725, 0xbc6afeff, 0x42323094, 0xf7b14428), Expr}, H::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:t, :X, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x761fc0b0, 0x10509060, 0xcf0668d3, 0xd268f998, 0xa5c4acef), Expr}, EL::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xdaaf23d7, 0xcdeb70e0, 0x2e7fdd2c, 0x10d5c041, 0x92f0ff57), Expr}, ∇H::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x7cbef2a9, 0x8be9ac5a, 0x5f185ea7, 0x709095e8, 0xea05ff01), Expr}, ẋ::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x1f5ba735, 0x49ffb55f, 0x4283c433, 0x325d70f5, 0x2bf884e1), Expr}, v::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :P, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x1f5ba735, 0x49ffb55f, 0x4283c433, 0x325d70f5, 0x2bf884e1), Expr}, f::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x54fef684, 0xea9a579a, 0x145ee0c6, 0x2b67df9a, 0x101f7617), Expr}, u::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :Λ, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x46371b34, 0xde7758bd, 0x645c9d07, 0xc0897de9, 0x38bd4dc0), Expr}, g::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :Λ, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x686d134a, 0x52c6fe44, 0xf3f74379, 0xa11cbc94, 0xf50effab), Expr}, ū::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :Λ, :P, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x46371b34, 0xde7758bd, 0x645c9d07, 0xc0897de9, 0x38bd4dc0), Expr}, ḡ::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :Λ, :P, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x544d0c9c, 0xb4c2a3c7, 0x43c0111e, 0x2979060f, 0x3ae3a797), Expr}, p::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x65438c7b, 0x9aca0d31, 0x1618e8a2, 0x82f8e1ae, 0x41baf732), Expr}, ϑ::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xa061c933, 0x5bbfb3bd, 0x625b4a02, 0x4a676a17, 0x05a3eb5c), Expr}, ω::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x3575cb88, 0x2e8eaefe, 0xdde47113, 0x1846963f, 0xf25e40d7), Expr}, ϕ::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :P, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x5737e172, 0xdb873508, 0x044eea61, 0x19898ec3, 0xff7a42e8), Expr}, ψ::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :P, :Ẋ, :F, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xf9f0f851, 0xa608f8f1, 0x75575f7a, 0xf71e9e9d, 0xa9c1713e), Expr}, P::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x1c162b4c, 0xe1f948a2, 0x25e7343c, 0x2a34bfa3, 0xf22f4fa4), Expr}}}((L = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xb17095a9, 0xd0215725, 0xbc6afeff, 0x42323094, 0xf7b14428), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:209 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:210 =#</span>
+   (h = EulerLagrange.var&quot;#110#111&quot;{@NamedTuple{L::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x3f755ab5, 0x1fce2d20, 0x5c155ae5, 0xe87cabdb, 0x0ed841f1), Expr}, H::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x6b5a7227, 0x6b5036f2, 0x9469cd25, 0xccd66a6a, 0x18012ba1), Expr}, EL::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xdeb2eb4d, 0x20565eca, 0xab76a923, 0xcb979346, 0xb3d84484), Expr}, ∇H::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x5785635e, 0x140b1468, 0x2483ff8f, 0xc770766c, 0x42a47b8d), Expr}, ẋ::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x752da769, 0x5dcd8863, 0x89405a4b, 0x497d867d, 0x9d7451cc), Expr}, v::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ14106817612749734315, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x752da769, 0x5dcd8863, 0x89405a4b, 0x497d867d, 0x9d7451cc), Expr}, f::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x066b7c9a, 0x566cb74d, 0x6e9cdef8, 0xca07f2cb, 0x25ea4d58), Expr}, u::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ8275556735231367177, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x4d2f4e4d, 0x7688a4c2, 0x3118cc31, 0x6de01272, 0x69d11116), Expr}, g::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ8275556735231367177, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x910232d4, 0x53bf201c, 0x4b08da15, 0xa258e2dd, 0x3862eeb9), Expr}, ū::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ8275556735231367177, :__argₛᵧₘ14106817612749734315, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x4d2f4e4d, 0x7688a4c2, 0x3118cc31, 0x6de01272, 0x69d11116), Expr}, ḡ::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ8275556735231367177, :__argₛᵧₘ14106817612749734315, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x9585dea2, 0x51de4f7d, 0x0296844d, 0x0d5c680e, 0xcb929792), Expr}, p::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xa01438cd, 0x810628bc, 0xc5f35293, 0x7530fe88, 0xaccce25f), Expr}, ϑ::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x00776d1b, 0xe076494d, 0x93d8b20a, 0xbed576a0, 0xa14d7920), Expr}, ω::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x0f171786, 0x43169f87, 0x8c4bc0c6, 0x8baf8caa, 0x8bdfd41a), Expr}, ϕ::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :__argₛᵧₘ14106817612749734315, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xf024433a, 0xb0781c7f, 0xad3e49c9, 0xd2dc0ace, 0xb8ad2f48), Expr}, ψ::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :__argₛᵧₘ14106817612749734315, :__argₛᵧₘ17555397774665617260, :__argₛᵧₘ13197797324139479716, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x29055aae, 0x8e6d6009, 0xed3f071f, 0xbb8a42af, 0xbc68e6f3), Expr}, P::RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x6dceeaeb, 0x349a1154, 0xcb778b81, 0x50d86cf4, 0xd99f8d38), Expr}}}((L = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x3f755ab5, 0x1fce2d20, 0x5c155ae5, 0xe87cabdb, 0x0ed841f1), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:251 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:252 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (log)((getindex)(X, 1))
-                  var&quot;##cse_binding#2&quot; = (*)((*)(-1, (getindex)(V, 2)), var&quot;##cse_binding#1&quot;)
-                  var&quot;##cse_binding#3&quot; = (*)(2, (getindex)(X, 2))
-                  var&quot;##cse_binding#4&quot; = (/)(var&quot;##cse_binding#2&quot;, var&quot;##cse_binding#3&quot;)
-                  var&quot;##cse_binding#5&quot; = (*)((*)(-1, (getindex)(X, 1)), params.a₁)
-                  var&quot;##cse_binding#6&quot; = (*)((*)(-1, (getindex)(X, 2)), params.a₂)
-                  var&quot;##cse_binding#7&quot; = (log)((getindex)(X, 2))
-                  var&quot;##cse_binding#8&quot; = (*)((*)(-1, params.b₂), var&quot;##cse_binding#7&quot;)
-                  var&quot;##cse_binding#9&quot; = (*)((*)(-1, params.b₁), var&quot;##cse_binding#1&quot;)
-                  var&quot;##cse_binding#10&quot; = (*)((getindex)(V, 1), var&quot;##cse_binding#7&quot;)
-                  var&quot;##cse_binding#11&quot; = (*)(2, (getindex)(X, 1))
-                  var&quot;##cse_binding#12&quot; = (/)(var&quot;##cse_binding#10&quot;, var&quot;##cse_binding#11&quot;)
-                  var&quot;##cse_binding#13&quot; = (+)((+)((+)((+)((+)(var&quot;##cse_binding#4&quot;, var&quot;##cse_binding#5&quot;), var&quot;##cse_binding#6&quot;), var&quot;##cse_binding#8&quot;), var&quot;##cse_binding#9&quot;), var&quot;##cse_binding#12&quot;)
-                  var&quot;##cse_binding#13&quot;
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ18443658412461785035
+                  local var&quot;##cse#1&quot; = 1
+                  local var&quot;##cse#2&quot; = var&quot;##cse#0&quot;[var&quot;##cse#1&quot;]
+                  local var&quot;##cse#3&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#4&quot; = 2
+                  local var&quot;##cse#5&quot; = var&quot;##cse#3&quot;[var&quot;##cse#4&quot;]
+                  local var&quot;##cse#6&quot; = (log)(var&quot;##cse#5&quot;)
+                  local var&quot;##cse#7&quot; = (*)(var&quot;##cse#2&quot;, var&quot;##cse#6&quot;)
+                  local var&quot;##cse#8&quot; = var&quot;##cse#3&quot;[var&quot;##cse#1&quot;]
+                  local var&quot;##cse#9&quot; = (*)(var&quot;##cse#4&quot;, var&quot;##cse#8&quot;)
+                  local var&quot;##cse#10&quot; = (/)(var&quot;##cse#7&quot;, var&quot;##cse#9&quot;)
+                  local var&quot;##cse#11&quot; = -1
+                  local var&quot;##cse#12&quot; = var&quot;##cse#0&quot;[var&quot;##cse#4&quot;]
+                  local var&quot;##cse#13&quot; = (log)(var&quot;##cse#8&quot;)
+                  local var&quot;##cse#14&quot; = (*)(var&quot;##cse#11&quot;, var&quot;##cse#12&quot;, var&quot;##cse#13&quot;)
+                  local var&quot;##cse#15&quot; = (*)(var&quot;##cse#4&quot;, var&quot;##cse#5&quot;)
+                  local var&quot;##cse#16&quot; = (/)(var&quot;##cse#14&quot;, var&quot;##cse#15&quot;)
+                  local var&quot;##cse#17&quot; = params.a₁
+                  local var&quot;##cse#18&quot; = (*)(var&quot;##cse#11&quot;, var&quot;##cse#8&quot;, var&quot;##cse#17&quot;)
+                  local var&quot;##cse#19&quot; = params.a₂
+                  local var&quot;##cse#20&quot; = (*)(var&quot;##cse#11&quot;, var&quot;##cse#5&quot;, var&quot;##cse#19&quot;)
+                  local var&quot;##cse#21&quot; = params.b₁
+                  local var&quot;##cse#22&quot; = (*)(var&quot;##cse#11&quot;, var&quot;##cse#21&quot;, var&quot;##cse#13&quot;)
+                  local var&quot;##cse#23&quot; = params.b₂
+                  local var&quot;##cse#24&quot; = (*)(var&quot;##cse#11&quot;, var&quot;##cse#23&quot;, var&quot;##cse#6&quot;)
+                  local var&quot;##cse#25&quot; = (+)(var&quot;##cse#10&quot;, var&quot;##cse#16&quot;, var&quot;##cse#18&quot;, var&quot;##cse#20&quot;, var&quot;##cse#22&quot;, var&quot;##cse#24&quot;)
               end
           end
-      end)), H = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:t, :X, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x761fc0b0, 0x10509060, 0xcf0668d3, 0xd268f998, 0xa5c4acef), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:209 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:210 =#</span>
+      end)), H = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x6b5a7227, 0x6b5036f2, 0x9469cd25, 0xccd66a6a, 0x18012ba1), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:251 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:252 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (*)((getindex)(X, 1), params.a₁)
-                  var&quot;##cse_binding#2&quot; = (*)((getindex)(X, 2), params.a₂)
-                  var&quot;##cse_binding#3&quot; = (log)((getindex)(X, 2))
-                  var&quot;##cse_binding#4&quot; = (*)(params.b₂, var&quot;##cse_binding#3&quot;)
-                  var&quot;##cse_binding#5&quot; = (log)((getindex)(X, 1))
-                  var&quot;##cse_binding#6&quot; = (*)(params.b₁, var&quot;##cse_binding#5&quot;)
-                  var&quot;##cse_binding#7&quot; = (+)((+)((+)(var&quot;##cse_binding#1&quot;, var&quot;##cse_binding#2&quot;), var&quot;##cse_binding#4&quot;), var&quot;##cse_binding#6&quot;)
-                  var&quot;##cse_binding#7&quot;
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#1&quot; = 1
+                  local var&quot;##cse#2&quot; = var&quot;##cse#0&quot;[var&quot;##cse#1&quot;]
+                  local var&quot;##cse#3&quot; = params.a₁
+                  local var&quot;##cse#4&quot; = (*)(var&quot;##cse#2&quot;, var&quot;##cse#3&quot;)
+                  local var&quot;##cse#5&quot; = 2
+                  local var&quot;##cse#6&quot; = var&quot;##cse#0&quot;[var&quot;##cse#5&quot;]
+                  local var&quot;##cse#7&quot; = params.a₂
+                  local var&quot;##cse#8&quot; = (*)(var&quot;##cse#6&quot;, var&quot;##cse#7&quot;)
+                  local var&quot;##cse#9&quot; = params.b₁
+                  local var&quot;##cse#10&quot; = (log)(var&quot;##cse#2&quot;)
+                  local var&quot;##cse#11&quot; = (*)(var&quot;##cse#9&quot;, var&quot;##cse#10&quot;)
+                  local var&quot;##cse#12&quot; = params.b₂
+                  local var&quot;##cse#13&quot; = (log)(var&quot;##cse#6&quot;)
+                  local var&quot;##cse#14&quot; = (*)(var&quot;##cse#12&quot;, var&quot;##cse#13&quot;)
+                  local var&quot;##cse#15&quot; = (+)(var&quot;##cse#4&quot;, var&quot;##cse#8&quot;, var&quot;##cse#11&quot;, var&quot;##cse#14&quot;)
               end
           end
-      end)), EL = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xdaaf23d7, 0xcdeb70e0, 0x2e7fdd2c, 0x10d5c041, 0x92f0ff57), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+      end)), EL = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xdeb2eb4d, 0x20565eca, 0xab76a923, 0xcb979346, 0xb3d84484), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (*)(-1, params.a₁)
-                  var&quot;##cse_binding#2&quot; = (*)(-1, params.b₁)
-                  var&quot;##cse_binding#3&quot; = (/)(var&quot;##cse_binding#2&quot;, (getindex)(X, 1))
-                  var&quot;##cse_binding#4&quot; = (+)(var&quot;##cse_binding#1&quot;, var&quot;##cse_binding#3&quot;)
-                  var&quot;##cse_binding#5&quot; = (*)(-1, params.b₂)
-                  var&quot;##cse_binding#6&quot; = (/)(var&quot;##cse_binding#5&quot;, (getindex)(X, 2))
-                  var&quot;##cse_binding#7&quot; = (*)(-1, params.a₂)
-                  var&quot;##cse_binding#8&quot; = (+)(var&quot;##cse_binding#6&quot;, var&quot;##cse_binding#7&quot;)
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = var&quot;##cse_binding#4&quot;
-                          ˍ₋out[2] = var&quot;##cse_binding#8&quot;
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = -1
+                  local var&quot;##cse#2&quot; = params.a₁
+                  local var&quot;##cse#3&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#2&quot;)
+                  local var&quot;##cse#4&quot; = params.b₁
+                  local var&quot;##cse#5&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#4&quot;)
+                  local var&quot;##cse#6&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#7&quot; = 1
+                  local var&quot;##cse#8&quot; = var&quot;##cse#6&quot;[var&quot;##cse#7&quot;]
+                  local var&quot;##cse#9&quot; = (/)(var&quot;##cse#5&quot;, var&quot;##cse#8&quot;)
+                  local var&quot;##cse#10&quot; = (+)(var&quot;##cse#3&quot;, var&quot;##cse#9&quot;)
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#11&quot; = params.a₂
+                  local var&quot;##cse#12&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#11&quot;)
+                  local var&quot;##cse#13&quot; = params.b₂
+                  local var&quot;##cse#14&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#13&quot;)
+                  local var&quot;##cse#15&quot; = 2
+                  local var&quot;##cse#16&quot; = var&quot;##cse#6&quot;[var&quot;##cse#15&quot;]
+                  local var&quot;##cse#17&quot; = (/)(var&quot;##cse#14&quot;, var&quot;##cse#16&quot;)
+                  local var&quot;##cse#18&quot; = (+)(var&quot;##cse#12&quot;, var&quot;##cse#17&quot;)
+                  __miscₛᵧₘ3 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#10&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#18&quot;
+                              __miscₛᵧₘ2 = var&quot;##cse#0&quot;
+                          end)
               end
           end
-      end)), ∇H = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x7cbef2a9, 0x8be9ac5a, 0x5f185ea7, 0x709095e8, 0xea05ff01), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+      end)), ∇H = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x5785635e, 0x140b1468, 0x2483ff8f, 0xc770766c, 0x42a47b8d), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (/)(params.b₁, (getindex)(X, 1))
-                  var&quot;##cse_binding#2&quot; = (+)(params.a₁, var&quot;##cse_binding#1&quot;)
-                  var&quot;##cse_binding#3&quot; = (/)(params.b₂, (getindex)(X, 2))
-                  var&quot;##cse_binding#4&quot; = (+)(var&quot;##cse_binding#3&quot;, params.a₂)
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = var&quot;##cse_binding#2&quot;
-                          ˍ₋out[2] = var&quot;##cse_binding#4&quot;
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = params.a₁
+                  local var&quot;##cse#2&quot; = params.b₁
+                  local var&quot;##cse#3&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#4&quot; = 1
+                  local var&quot;##cse#5&quot; = var&quot;##cse#3&quot;[var&quot;##cse#4&quot;]
+                  local var&quot;##cse#6&quot; = (/)(var&quot;##cse#2&quot;, var&quot;##cse#5&quot;)
+                  local var&quot;##cse#7&quot; = (+)(var&quot;##cse#1&quot;, var&quot;##cse#6&quot;)
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#8&quot; = params.a₂
+                  local var&quot;##cse#9&quot; = params.b₂
+                  local var&quot;##cse#10&quot; = 2
+                  local var&quot;##cse#11&quot; = var&quot;##cse#3&quot;[var&quot;##cse#10&quot;]
+                  local var&quot;##cse#12&quot; = (/)(var&quot;##cse#9&quot;, var&quot;##cse#11&quot;)
+                  local var&quot;##cse#13&quot; = (+)(var&quot;##cse#8&quot;, var&quot;##cse#12&quot;)
+                  __miscₛᵧₘ3 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#7&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#13&quot;
+                              __miscₛᵧₘ2 = var&quot;##cse#0&quot;
+                          end)
               end
           end
-      end)), ẋ = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x1f5ba735, 0x49ffb55f, 0x4283c433, 0x325d70f5, 0x2bf884e1), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+      end)), ẋ = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x752da769, 0x5dcd8863, 0x89405a4b, 0x497d867d, 0x9d7451cc), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (/)(params.b₂, (getindex)(X, 2))
-                  var&quot;##cse_binding#2&quot; = (+)(var&quot;##cse_binding#1&quot;, params.a₂)
-                  var&quot;##cse_binding#3&quot; = (*)((*)(var&quot;##cse_binding#2&quot;, (getindex)(X, 1)), (getindex)(X, 2))
-                  var&quot;##cse_binding#4&quot; = (/)(params.b₁, (getindex)(X, 1))
-                  var&quot;##cse_binding#5&quot; = (+)(params.a₁, var&quot;##cse_binding#4&quot;)
-                  var&quot;##cse_binding#6&quot; = (*)((*)((*)(-1, (getindex)(X, 1)), (getindex)(X, 2)), var&quot;##cse_binding#5&quot;)
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = var&quot;##cse_binding#3&quot;
-                          ˍ₋out[2] = var&quot;##cse_binding#6&quot;
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#2&quot; = 1
+                  local var&quot;##cse#3&quot; = var&quot;##cse#1&quot;[var&quot;##cse#2&quot;]
+                  local var&quot;##cse#4&quot; = 2
+                  local var&quot;##cse#5&quot; = var&quot;##cse#1&quot;[var&quot;##cse#4&quot;]
+                  local var&quot;##cse#6&quot; = params.a₂
+                  local var&quot;##cse#7&quot; = params.b₂
+                  local var&quot;##cse#8&quot; = (/)(var&quot;##cse#7&quot;, var&quot;##cse#5&quot;)
+                  local var&quot;##cse#9&quot; = (+)(var&quot;##cse#6&quot;, var&quot;##cse#8&quot;)
+                  local var&quot;##cse#10&quot; = (*)(var&quot;##cse#3&quot;, var&quot;##cse#5&quot;, var&quot;##cse#9&quot;)
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#11&quot; = -1
+                  local var&quot;##cse#12&quot; = params.a₁
+                  local var&quot;##cse#13&quot; = params.b₁
+                  local var&quot;##cse#14&quot; = (/)(var&quot;##cse#13&quot;, var&quot;##cse#3&quot;)
+                  local var&quot;##cse#15&quot; = (+)(var&quot;##cse#12&quot;, var&quot;##cse#14&quot;)
+                  local var&quot;##cse#16&quot; = (*)(var&quot;##cse#11&quot;, var&quot;##cse#3&quot;, var&quot;##cse#5&quot;, var&quot;##cse#15&quot;)
+                  __miscₛᵧₘ3 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#10&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#16&quot;
+                              __miscₛᵧₘ2 = var&quot;##cse#0&quot;
+                          end)
               end
           end
-      end)), v = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :P, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x1f5ba735, 0x49ffb55f, 0x4283c433, 0x325d70f5, 0x2bf884e1), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+      end)), v = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ14106817612749734315, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x752da769, 0x5dcd8863, 0x89405a4b, 0x497d867d, 0x9d7451cc), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (/)(params.b₂, (getindex)(X, 2))
-                  var&quot;##cse_binding#2&quot; = (+)(var&quot;##cse_binding#1&quot;, params.a₂)
-                  var&quot;##cse_binding#3&quot; = (*)((*)(var&quot;##cse_binding#2&quot;, (getindex)(X, 1)), (getindex)(X, 2))
-                  var&quot;##cse_binding#4&quot; = (/)(params.b₁, (getindex)(X, 1))
-                  var&quot;##cse_binding#5&quot; = (+)(params.a₁, var&quot;##cse_binding#4&quot;)
-                  var&quot;##cse_binding#6&quot; = (*)((*)((*)(-1, (getindex)(X, 1)), (getindex)(X, 2)), var&quot;##cse_binding#5&quot;)
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = var&quot;##cse_binding#3&quot;
-                          ˍ₋out[2] = var&quot;##cse_binding#6&quot;
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#2&quot; = 1
+                  local var&quot;##cse#3&quot; = var&quot;##cse#1&quot;[var&quot;##cse#2&quot;]
+                  local var&quot;##cse#4&quot; = 2
+                  local var&quot;##cse#5&quot; = var&quot;##cse#1&quot;[var&quot;##cse#4&quot;]
+                  local var&quot;##cse#6&quot; = params.a₂
+                  local var&quot;##cse#7&quot; = params.b₂
+                  local var&quot;##cse#8&quot; = (/)(var&quot;##cse#7&quot;, var&quot;##cse#5&quot;)
+                  local var&quot;##cse#9&quot; = (+)(var&quot;##cse#6&quot;, var&quot;##cse#8&quot;)
+                  local var&quot;##cse#10&quot; = (*)(var&quot;##cse#3&quot;, var&quot;##cse#5&quot;, var&quot;##cse#9&quot;)
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#11&quot; = -1
+                  local var&quot;##cse#12&quot; = params.a₁
+                  local var&quot;##cse#13&quot; = params.b₁
+                  local var&quot;##cse#14&quot; = (/)(var&quot;##cse#13&quot;, var&quot;##cse#3&quot;)
+                  local var&quot;##cse#15&quot; = (+)(var&quot;##cse#12&quot;, var&quot;##cse#14&quot;)
+                  local var&quot;##cse#16&quot; = (*)(var&quot;##cse#11&quot;, var&quot;##cse#3&quot;, var&quot;##cse#5&quot;, var&quot;##cse#15&quot;)
+                  __miscₛᵧₘ3 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#10&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#16&quot;
+                              __miscₛᵧₘ2 = var&quot;##cse#0&quot;
+                          end)
               end
           end
-      end)), f = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x54fef684, 0xea9a579a, 0x145ee0c6, 0x2b67df9a, 0x101f7617), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+      end)), f = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x066b7c9a, 0x566cb74d, 0x6e9cdef8, 0xca07f2cb, 0x25ea4d58), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (*)(-1, (getindex)(V, 2))
-                  var&quot;##cse_binding#2&quot; = (*)((*)(2, (getindex)(X, 1)), (getindex)(X, 2))
-                  var&quot;##cse_binding#3&quot; = (/)(var&quot;##cse_binding#1&quot;, var&quot;##cse_binding#2&quot;)
-                  var&quot;##cse_binding#4&quot; = (*)(-1, params.a₁)
-                  var&quot;##cse_binding#5&quot; = (log)((getindex)(X, 2))
-                  var&quot;##cse_binding#6&quot; = (*)((*)(-1, (getindex)(V, 1)), var&quot;##cse_binding#5&quot;)
-                  var&quot;##cse_binding#7&quot; = (Base.literal_pow)(^, (getindex)(X, 1), (Val)(2))
-                  var&quot;##cse_binding#8&quot; = (*)(2, var&quot;##cse_binding#7&quot;)
-                  var&quot;##cse_binding#9&quot; = (/)(var&quot;##cse_binding#6&quot;, var&quot;##cse_binding#8&quot;)
-                  var&quot;##cse_binding#10&quot; = (*)(-1, params.b₁)
-                  var&quot;##cse_binding#11&quot; = (/)(var&quot;##cse_binding#10&quot;, (getindex)(X, 1))
-                  var&quot;##cse_binding#12&quot; = (+)((+)((+)(var&quot;##cse_binding#3&quot;, var&quot;##cse_binding#4&quot;), var&quot;##cse_binding#9&quot;), var&quot;##cse_binding#11&quot;)
-                  var&quot;##cse_binding#13&quot; = (*)(-1, params.b₂)
-                  var&quot;##cse_binding#14&quot; = (/)(var&quot;##cse_binding#13&quot;, (getindex)(X, 2))
-                  var&quot;##cse_binding#15&quot; = (/)((getindex)(V, 1), var&quot;##cse_binding#2&quot;)
-                  var&quot;##cse_binding#16&quot; = (*)(-1, params.a₂)
-                  var&quot;##cse_binding#17&quot; = (log)((getindex)(X, 1))
-                  var&quot;##cse_binding#18&quot; = (*)((getindex)(V, 2), var&quot;##cse_binding#17&quot;)
-                  var&quot;##cse_binding#19&quot; = (Base.literal_pow)(^, (getindex)(X, 2), (Val)(2))
-                  var&quot;##cse_binding#20&quot; = (*)(2, var&quot;##cse_binding#19&quot;)
-                  var&quot;##cse_binding#21&quot; = (/)(var&quot;##cse_binding#18&quot;, var&quot;##cse_binding#20&quot;)
-                  var&quot;##cse_binding#22&quot; = (+)((+)((+)(var&quot;##cse_binding#14&quot;, var&quot;##cse_binding#15&quot;), var&quot;##cse_binding#16&quot;), var&quot;##cse_binding#21&quot;)
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = var&quot;##cse_binding#12&quot;
-                          ˍ₋out[2] = var&quot;##cse_binding#22&quot;
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = -1
+                  local var&quot;##cse#2&quot; = params.a₁
+                  local var&quot;##cse#3&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#2&quot;)
+                  local var&quot;##cse#4&quot; = __argₛᵧₘ18443658412461785035
+                  local var&quot;##cse#5&quot; = 2
+                  local var&quot;##cse#6&quot; = var&quot;##cse#4&quot;[var&quot;##cse#5&quot;]
+                  local var&quot;##cse#7&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#6&quot;)
+                  local var&quot;##cse#8&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#9&quot; = 1
+                  local var&quot;##cse#10&quot; = var&quot;##cse#8&quot;[var&quot;##cse#9&quot;]
+                  local var&quot;##cse#11&quot; = var&quot;##cse#8&quot;[var&quot;##cse#5&quot;]
+                  local var&quot;##cse#12&quot; = (*)(var&quot;##cse#5&quot;, var&quot;##cse#10&quot;, var&quot;##cse#11&quot;)
+                  local var&quot;##cse#13&quot; = (/)(var&quot;##cse#7&quot;, var&quot;##cse#12&quot;)
+                  local var&quot;##cse#14&quot; = params.b₁
+                  local var&quot;##cse#15&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#14&quot;)
+                  local var&quot;##cse#16&quot; = (/)(var&quot;##cse#15&quot;, var&quot;##cse#10&quot;)
+                  local var&quot;##cse#17&quot; = var&quot;##cse#4&quot;[var&quot;##cse#9&quot;]
+                  local var&quot;##cse#18&quot; = (log)(var&quot;##cse#11&quot;)
+                  local var&quot;##cse#19&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#17&quot;, var&quot;##cse#18&quot;)
+                  local var&quot;##cse#20&quot; = (Base.literal_pow)(^, var&quot;##cse#10&quot;, (Val)(2))
+                  local var&quot;##cse#21&quot; = (*)(var&quot;##cse#5&quot;, var&quot;##cse#20&quot;)
+                  local var&quot;##cse#22&quot; = (/)(var&quot;##cse#19&quot;, var&quot;##cse#21&quot;)
+                  local var&quot;##cse#23&quot; = (+)(var&quot;##cse#3&quot;, var&quot;##cse#13&quot;, var&quot;##cse#16&quot;, var&quot;##cse#22&quot;)
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#24&quot; = params.a₂
+                  local var&quot;##cse#25&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#24&quot;)
+                  local var&quot;##cse#26&quot; = (/)(var&quot;##cse#17&quot;, var&quot;##cse#12&quot;)
+                  local var&quot;##cse#27&quot; = params.b₂
+                  local var&quot;##cse#28&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#27&quot;)
+                  local var&quot;##cse#29&quot; = (/)(var&quot;##cse#28&quot;, var&quot;##cse#11&quot;)
+                  local var&quot;##cse#30&quot; = (log)(var&quot;##cse#10&quot;)
+                  local var&quot;##cse#31&quot; = (*)(var&quot;##cse#6&quot;, var&quot;##cse#30&quot;)
+                  local var&quot;##cse#32&quot; = (Base.literal_pow)(^, var&quot;##cse#11&quot;, (Val)(2))
+                  local var&quot;##cse#33&quot; = (*)(var&quot;##cse#5&quot;, var&quot;##cse#32&quot;)
+                  local var&quot;##cse#34&quot; = (/)(var&quot;##cse#31&quot;, var&quot;##cse#33&quot;)
+                  local var&quot;##cse#35&quot; = (+)(var&quot;##cse#25&quot;, var&quot;##cse#26&quot;, var&quot;##cse#29&quot;, var&quot;##cse#34&quot;)
+                  __miscₛᵧₘ3 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#23&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#35&quot;
+                              __miscₛᵧₘ2 = var&quot;##cse#0&quot;
+                          end)
               end
           end
-      end)), u = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :Λ, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x46371b34, 0xde7758bd, 0x645c9d07, 0xc0897de9, 0x38bd4dc0), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
-          begin
-              <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                      <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                      ˍ₋out[1] = (getindex)(V, 1)
-                      ˍ₋out[2] = (getindex)(V, 2)
-                      <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                      ˍ₋out
-                  end
-          end
-      end)), g = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :Λ, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x686d134a, 0x52c6fe44, 0xf3f74379, 0xa11cbc94, 0xf50effab), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+      end)), u = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ8275556735231367177, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x4d2f4e4d, 0x7688a4c2, 0x3118cc31, 0x6de01272, 0x69d11116), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (*)(-1, (getindex)(V, 2))
-                  var&quot;##cse_binding#2&quot; = (*)((*)(2, (getindex)(X, 1)), (getindex)(X, 2))
-                  var&quot;##cse_binding#3&quot; = (/)(var&quot;##cse_binding#1&quot;, var&quot;##cse_binding#2&quot;)
-                  var&quot;##cse_binding#4&quot; = (log)((getindex)(X, 2))
-                  var&quot;##cse_binding#5&quot; = (*)((*)(-1, (getindex)(V, 1)), var&quot;##cse_binding#4&quot;)
-                  var&quot;##cse_binding#6&quot; = (Base.literal_pow)(^, (getindex)(X, 1), (Val)(2))
-                  var&quot;##cse_binding#7&quot; = (*)(2, var&quot;##cse_binding#6&quot;)
-                  var&quot;##cse_binding#8&quot; = (/)(var&quot;##cse_binding#5&quot;, var&quot;##cse_binding#7&quot;)
-                  var&quot;##cse_binding#9&quot; = (+)(var&quot;##cse_binding#3&quot;, var&quot;##cse_binding#8&quot;)
-                  var&quot;##cse_binding#10&quot; = (/)((getindex)(V, 1), var&quot;##cse_binding#2&quot;)
-                  var&quot;##cse_binding#11&quot; = (log)((getindex)(X, 1))
-                  var&quot;##cse_binding#12&quot; = (*)((getindex)(V, 2), var&quot;##cse_binding#11&quot;)
-                  var&quot;##cse_binding#13&quot; = (Base.literal_pow)(^, (getindex)(X, 2), (Val)(2))
-                  var&quot;##cse_binding#14&quot; = (*)(2, var&quot;##cse_binding#13&quot;)
-                  var&quot;##cse_binding#15&quot; = (/)(var&quot;##cse_binding#12&quot;, var&quot;##cse_binding#14&quot;)
-                  var&quot;##cse_binding#16&quot; = (+)(var&quot;##cse_binding#10&quot;, var&quot;##cse_binding#15&quot;)
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = var&quot;##cse_binding#9&quot;
-                          ˍ₋out[2] = var&quot;##cse_binding#16&quot;
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = __argₛᵧₘ18443658412461785035
+                  local var&quot;##cse#2&quot; = 1
+                  local var&quot;##cse#3&quot; = var&quot;##cse#1&quot;[var&quot;##cse#2&quot;]
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#4&quot; = 2
+                  local var&quot;##cse#5&quot; = var&quot;##cse#1&quot;[var&quot;##cse#4&quot;]
+                  __miscₛᵧₘ3 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#3&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#5&quot;
+                              __miscₛᵧₘ2 = var&quot;##cse#0&quot;
+                          end)
               end
           end
-      end)), ū = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :Λ, :P, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x46371b34, 0xde7758bd, 0x645c9d07, 0xc0897de9, 0x38bd4dc0), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
-          begin
-              <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                      <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                      ˍ₋out[1] = (getindex)(V, 1)
-                      ˍ₋out[2] = (getindex)(V, 2)
-                      <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                      ˍ₋out
-                  end
-          end
-      end)), ḡ = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :Λ, :P, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x544d0c9c, 0xb4c2a3c7, 0x43c0111e, 0x2979060f, 0x3ae3a797), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+      end)), g = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ8275556735231367177, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x910232d4, 0x53bf201c, 0x4b08da15, 0xa258e2dd, 0x3862eeb9), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (*)((*)(2, (getindex)(X, 1)), (getindex)(X, 2))
-                  var&quot;##cse_binding#2&quot; = (/)((getindex)(V, 2), var&quot;##cse_binding#1&quot;)
-                  var&quot;##cse_binding#3&quot; = (log)((getindex)(X, 2))
-                  var&quot;##cse_binding#4&quot; = (*)((*)(-1, (getindex)(V, 1)), var&quot;##cse_binding#3&quot;)
-                  var&quot;##cse_binding#5&quot; = (Base.literal_pow)(^, (getindex)(X, 1), (Val)(2))
-                  var&quot;##cse_binding#6&quot; = (*)(2, var&quot;##cse_binding#5&quot;)
-                  var&quot;##cse_binding#7&quot; = (/)(var&quot;##cse_binding#4&quot;, var&quot;##cse_binding#6&quot;)
-                  var&quot;##cse_binding#8&quot; = (+)(var&quot;##cse_binding#2&quot;, var&quot;##cse_binding#7&quot;)
-                  var&quot;##cse_binding#9&quot; = (*)(-1, (getindex)(V, 1))
-                  var&quot;##cse_binding#10&quot; = (/)(var&quot;##cse_binding#9&quot;, var&quot;##cse_binding#1&quot;)
-                  var&quot;##cse_binding#11&quot; = (log)((getindex)(X, 1))
-                  var&quot;##cse_binding#12&quot; = (*)((getindex)(V, 2), var&quot;##cse_binding#11&quot;)
-                  var&quot;##cse_binding#13&quot; = (Base.literal_pow)(^, (getindex)(X, 2), (Val)(2))
-                  var&quot;##cse_binding#14&quot; = (*)(2, var&quot;##cse_binding#13&quot;)
-                  var&quot;##cse_binding#15&quot; = (/)(var&quot;##cse_binding#12&quot;, var&quot;##cse_binding#14&quot;)
-                  var&quot;##cse_binding#16&quot; = (+)(var&quot;##cse_binding#10&quot;, var&quot;##cse_binding#15&quot;)
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = var&quot;##cse_binding#8&quot;
-                          ˍ₋out[2] = var&quot;##cse_binding#16&quot;
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = -1
+                  local var&quot;##cse#2&quot; = __argₛᵧₘ18443658412461785035
+                  local var&quot;##cse#3&quot; = 2
+                  local var&quot;##cse#4&quot; = var&quot;##cse#2&quot;[var&quot;##cse#3&quot;]
+                  local var&quot;##cse#5&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#4&quot;)
+                  local var&quot;##cse#6&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#7&quot; = 1
+                  local var&quot;##cse#8&quot; = var&quot;##cse#6&quot;[var&quot;##cse#7&quot;]
+                  local var&quot;##cse#9&quot; = var&quot;##cse#6&quot;[var&quot;##cse#3&quot;]
+                  local var&quot;##cse#10&quot; = (*)(var&quot;##cse#3&quot;, var&quot;##cse#8&quot;, var&quot;##cse#9&quot;)
+                  local var&quot;##cse#11&quot; = (/)(var&quot;##cse#5&quot;, var&quot;##cse#10&quot;)
+                  local var&quot;##cse#12&quot; = var&quot;##cse#2&quot;[var&quot;##cse#7&quot;]
+                  local var&quot;##cse#13&quot; = (log)(var&quot;##cse#9&quot;)
+                  local var&quot;##cse#14&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#12&quot;, var&quot;##cse#13&quot;)
+                  local var&quot;##cse#15&quot; = (Base.literal_pow)(^, var&quot;##cse#8&quot;, (Val)(2))
+                  local var&quot;##cse#16&quot; = (*)(var&quot;##cse#3&quot;, var&quot;##cse#15&quot;)
+                  local var&quot;##cse#17&quot; = (/)(var&quot;##cse#14&quot;, var&quot;##cse#16&quot;)
+                  local var&quot;##cse#18&quot; = (+)(var&quot;##cse#11&quot;, var&quot;##cse#17&quot;)
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#19&quot; = (/)(var&quot;##cse#12&quot;, var&quot;##cse#10&quot;)
+                  local var&quot;##cse#20&quot; = (log)(var&quot;##cse#8&quot;)
+                  local var&quot;##cse#21&quot; = (*)(var&quot;##cse#4&quot;, var&quot;##cse#20&quot;)
+                  local var&quot;##cse#22&quot; = (Base.literal_pow)(^, var&quot;##cse#9&quot;, (Val)(2))
+                  local var&quot;##cse#23&quot; = (*)(var&quot;##cse#3&quot;, var&quot;##cse#22&quot;)
+                  local var&quot;##cse#24&quot; = (/)(var&quot;##cse#21&quot;, var&quot;##cse#23&quot;)
+                  local var&quot;##cse#25&quot; = (+)(var&quot;##cse#19&quot;, var&quot;##cse#24&quot;)
+                  __miscₛᵧₘ3 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#18&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#25&quot;
+                              __miscₛᵧₘ2 = var&quot;##cse#0&quot;
+                          end)
               end
           end
-      end)), p = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x65438c7b, 0x9aca0d31, 0x1618e8a2, 0x82f8e1ae, 0x41baf732), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:492 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:493 =#</span>
+      end)), ū = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ8275556735231367177, :__argₛᵧₘ14106817612749734315, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x4d2f4e4d, 0x7688a4c2, 0x3118cc31, 0x6de01272, 0x69d11116), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (log)((getindex)(X, 2))
-                  var&quot;##cse_binding#2&quot; = (*)(2, (getindex)(X, 1))
-                  var&quot;##cse_binding#3&quot; = (/)(var&quot;##cse_binding#1&quot;, var&quot;##cse_binding#2&quot;)
-                  var&quot;##cse_binding#4&quot; = (log)((getindex)(X, 1))
-                  var&quot;##cse_binding#5&quot; = (*)(-1, var&quot;##cse_binding#4&quot;)
-                  var&quot;##cse_binding#6&quot; = (*)(2, (getindex)(X, 2))
-                  var&quot;##cse_binding#7&quot; = (/)(var&quot;##cse_binding#5&quot;, var&quot;##cse_binding#6&quot;)
-                  begin
-                      <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1383 =#</span>
-                      (SymbolicUtils.Code.create_array)(Array, nothing, Val{1}(), Val{(2,)}(), var&quot;##cse_binding#3&quot;, var&quot;##cse_binding#7&quot;)
-                  end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = __argₛᵧₘ18443658412461785035
+                  local var&quot;##cse#2&quot; = 1
+                  local var&quot;##cse#3&quot; = var&quot;##cse#1&quot;[var&quot;##cse#2&quot;]
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#4&quot; = 2
+                  local var&quot;##cse#5&quot; = var&quot;##cse#1&quot;[var&quot;##cse#4&quot;]
+                  __miscₛᵧₘ3 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#3&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#5&quot;
+                              __miscₛᵧₘ2 = var&quot;##cse#0&quot;
+                          end)
               end
           end
-      end)), ϑ = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xa061c933, 0x5bbfb3bd, 0x625b4a02, 0x4a676a17, 0x05a3eb5c), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+      end)), ḡ = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ8275556735231367177, :__argₛᵧₘ14106817612749734315, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x9585dea2, 0x51de4f7d, 0x0296844d, 0x0d5c680e, 0xcb929792), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (log)((getindex)(X, 2))
-                  var&quot;##cse_binding#2&quot; = (*)(2, (getindex)(X, 1))
-                  var&quot;##cse_binding#3&quot; = (/)(var&quot;##cse_binding#1&quot;, var&quot;##cse_binding#2&quot;)
-                  var&quot;##cse_binding#4&quot; = (log)((getindex)(X, 1))
-                  var&quot;##cse_binding#5&quot; = (*)(-1, var&quot;##cse_binding#4&quot;)
-                  var&quot;##cse_binding#6&quot; = (*)(2, (getindex)(X, 2))
-                  var&quot;##cse_binding#7&quot; = (/)(var&quot;##cse_binding#5&quot;, var&quot;##cse_binding#6&quot;)
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = var&quot;##cse_binding#3&quot;
-                          ˍ₋out[2] = var&quot;##cse_binding#7&quot;
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = __argₛᵧₘ18443658412461785035
+                  local var&quot;##cse#2&quot; = 2
+                  local var&quot;##cse#3&quot; = var&quot;##cse#1&quot;[var&quot;##cse#2&quot;]
+                  local var&quot;##cse#4&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#5&quot; = 1
+                  local var&quot;##cse#6&quot; = var&quot;##cse#4&quot;[var&quot;##cse#5&quot;]
+                  local var&quot;##cse#7&quot; = var&quot;##cse#4&quot;[var&quot;##cse#2&quot;]
+                  local var&quot;##cse#8&quot; = (*)(var&quot;##cse#2&quot;, var&quot;##cse#6&quot;, var&quot;##cse#7&quot;)
+                  local var&quot;##cse#9&quot; = (/)(var&quot;##cse#3&quot;, var&quot;##cse#8&quot;)
+                  local var&quot;##cse#10&quot; = -1
+                  local var&quot;##cse#11&quot; = var&quot;##cse#1&quot;[var&quot;##cse#5&quot;]
+                  local var&quot;##cse#12&quot; = (log)(var&quot;##cse#7&quot;)
+                  local var&quot;##cse#13&quot; = (*)(var&quot;##cse#10&quot;, var&quot;##cse#11&quot;, var&quot;##cse#12&quot;)
+                  local var&quot;##cse#14&quot; = (Base.literal_pow)(^, var&quot;##cse#6&quot;, (Val)(2))
+                  local var&quot;##cse#15&quot; = (*)(var&quot;##cse#2&quot;, var&quot;##cse#14&quot;)
+                  local var&quot;##cse#16&quot; = (/)(var&quot;##cse#13&quot;, var&quot;##cse#15&quot;)
+                  local var&quot;##cse#17&quot; = (+)(var&quot;##cse#9&quot;, var&quot;##cse#16&quot;)
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#18&quot; = (*)(var&quot;##cse#10&quot;, var&quot;##cse#11&quot;)
+                  local var&quot;##cse#19&quot; = (/)(var&quot;##cse#18&quot;, var&quot;##cse#8&quot;)
+                  local var&quot;##cse#20&quot; = (log)(var&quot;##cse#6&quot;)
+                  local var&quot;##cse#21&quot; = (*)(var&quot;##cse#3&quot;, var&quot;##cse#20&quot;)
+                  local var&quot;##cse#22&quot; = (Base.literal_pow)(^, var&quot;##cse#7&quot;, (Val)(2))
+                  local var&quot;##cse#23&quot; = (*)(var&quot;##cse#2&quot;, var&quot;##cse#22&quot;)
+                  local var&quot;##cse#24&quot; = (/)(var&quot;##cse#21&quot;, var&quot;##cse#23&quot;)
+                  local var&quot;##cse#25&quot; = (+)(var&quot;##cse#19&quot;, var&quot;##cse#24&quot;)
+                  __miscₛᵧₘ3 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#17&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#25&quot;
+                              __miscₛᵧₘ2 = var&quot;##cse#0&quot;
+                          end)
               end
           end
-      end)), ω = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x3575cb88, 0x2e8eaefe, 0xdde47113, 0x1846963f, 0xf25e40d7), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+      end)), p = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xa01438cd, 0x810628bc, 0xc5f35293, 0x7530fe88, 0xaccce25f), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:554 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:555 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (*)((getindex)(X, 1), (getindex)(X, 2))
-                  var&quot;##cse_binding#2&quot; = (/)(1, var&quot;##cse_binding#1&quot;)
-                  var&quot;##cse_binding#3&quot; = (/)(-1, var&quot;##cse_binding#1&quot;)
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = 0
-                          ˍ₋out[2] = var&quot;##cse_binding#2&quot;
-                          ˍ₋out[3] = var&quot;##cse_binding#3&quot;
-                          ˍ₋out[4] = 0
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  __miscₛᵧₘ0 = Array
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#1&quot; = 2
+                  local var&quot;##cse#2&quot; = var&quot;##cse#0&quot;[var&quot;##cse#1&quot;]
+                  local var&quot;##cse#3&quot; = (log)(var&quot;##cse#2&quot;)
+                  local var&quot;##cse#4&quot; = 1
+                  local var&quot;##cse#5&quot; = var&quot;##cse#0&quot;[var&quot;##cse#4&quot;]
+                  local var&quot;##cse#6&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#5&quot;)
+                  local var&quot;##cse#7&quot; = (/)(var&quot;##cse#3&quot;, var&quot;##cse#6&quot;)
+                  local var&quot;##cse#8&quot; = -1
+                  local var&quot;##cse#9&quot; = (log)(var&quot;##cse#5&quot;)
+                  local var&quot;##cse#10&quot; = (*)(var&quot;##cse#8&quot;, var&quot;##cse#9&quot;)
+                  local var&quot;##cse#11&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#2&quot;)
+                  local var&quot;##cse#12&quot; = (/)(var&quot;##cse#10&quot;, var&quot;##cse#11&quot;)
+                  __miscₛᵧₘ1 = (SymbolicUtils.Code.create_array)(__miscₛᵧₘ0, nothing, (Val){1}(), (Val){(2,)}(), var&quot;##cse#7&quot;, var&quot;##cse#12&quot;)
               end
           end
-      end)), ϕ = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :P, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x5737e172, 0xdb873508, 0x044eea61, 0x19898ec3, 0xff7a42e8), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+      end)), ϑ = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x00776d1b, 0xe076494d, 0x93d8b20a, 0xbed576a0, 0xa14d7920), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (log)((getindex)(X, 2))
-                  var&quot;##cse_binding#2&quot; = (*)(-1, var&quot;##cse_binding#1&quot;)
-                  var&quot;##cse_binding#3&quot; = (*)(2, (getindex)(X, 1))
-                  var&quot;##cse_binding#4&quot; = (/)(var&quot;##cse_binding#2&quot;, var&quot;##cse_binding#3&quot;)
-                  var&quot;##cse_binding#5&quot; = (+)((getindex)(P, 1), var&quot;##cse_binding#4&quot;)
-                  var&quot;##cse_binding#6&quot; = (log)((getindex)(X, 1))
-                  var&quot;##cse_binding#7&quot; = (*)(2, (getindex)(X, 2))
-                  var&quot;##cse_binding#8&quot; = (/)(var&quot;##cse_binding#6&quot;, var&quot;##cse_binding#7&quot;)
-                  var&quot;##cse_binding#9&quot; = (+)(var&quot;##cse_binding#8&quot;, (getindex)(P, 2))
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = var&quot;##cse_binding#5&quot;
-                          ˍ₋out[2] = var&quot;##cse_binding#9&quot;
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#2&quot; = 2
+                  local var&quot;##cse#3&quot; = var&quot;##cse#1&quot;[var&quot;##cse#2&quot;]
+                  local var&quot;##cse#4&quot; = (log)(var&quot;##cse#3&quot;)
+                  local var&quot;##cse#5&quot; = 1
+                  local var&quot;##cse#6&quot; = var&quot;##cse#1&quot;[var&quot;##cse#5&quot;]
+                  local var&quot;##cse#7&quot; = (*)(var&quot;##cse#2&quot;, var&quot;##cse#6&quot;)
+                  local var&quot;##cse#8&quot; = (/)(var&quot;##cse#4&quot;, var&quot;##cse#7&quot;)
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#9&quot; = -1
+                  local var&quot;##cse#10&quot; = (log)(var&quot;##cse#6&quot;)
+                  local var&quot;##cse#11&quot; = (*)(var&quot;##cse#9&quot;, var&quot;##cse#10&quot;)
+                  local var&quot;##cse#12&quot; = (*)(var&quot;##cse#2&quot;, var&quot;##cse#3&quot;)
+                  local var&quot;##cse#13&quot; = (/)(var&quot;##cse#11&quot;, var&quot;##cse#12&quot;)
+                  __miscₛᵧₘ3 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#8&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#13&quot;
+                              __miscₛᵧₘ2 = var&quot;##cse#0&quot;
+                          end)
               end
           end
-      end)), ψ = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :P, :Ẋ, :F, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xf9f0f851, 0xa608f8f1, 0x75575f7a, 0xf71e9e9d, 0xa9c1713e), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+      end)), ω = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x0f171786, 0x43169f87, 0x8c4bc0c6, 0x8baf8caa, 0x8bdfd41a), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (log)((getindex)(X, 2))
-                  var&quot;##cse_binding#2&quot; = (*)((*)(-1, (getindex)(Ẋ, 1)), var&quot;##cse_binding#1&quot;)
-                  var&quot;##cse_binding#3&quot; = (Base.literal_pow)(^, (getindex)(X, 1), (Val)(2))
-                  var&quot;##cse_binding#4&quot; = (*)(2, var&quot;##cse_binding#3&quot;)
-                  var&quot;##cse_binding#5&quot; = (/)(var&quot;##cse_binding#2&quot;, var&quot;##cse_binding#4&quot;)
-                  var&quot;##cse_binding#6&quot; = (*)(-1, var&quot;##cse_binding#5&quot;)
-                  var&quot;##cse_binding#7&quot; = (*)((*)(2, (getindex)(X, 1)), (getindex)(X, 2))
-                  var&quot;##cse_binding#8&quot; = (/)((getindex)(Ẋ, 2), var&quot;##cse_binding#7&quot;)
-                  var&quot;##cse_binding#9&quot; = (*)(-1, var&quot;##cse_binding#8&quot;)
-                  var&quot;##cse_binding#10&quot; = (+)((+)(var&quot;##cse_binding#6&quot;, (getindex)(F, 1)), var&quot;##cse_binding#9&quot;)
-                  var&quot;##cse_binding#11&quot; = (log)((getindex)(X, 1))
-                  var&quot;##cse_binding#12&quot; = (*)((getindex)(Ẋ, 2), var&quot;##cse_binding#11&quot;)
-                  var&quot;##cse_binding#13&quot; = (Base.literal_pow)(^, (getindex)(X, 2), (Val)(2))
-                  var&quot;##cse_binding#14&quot; = (*)(2, var&quot;##cse_binding#13&quot;)
-                  var&quot;##cse_binding#15&quot; = (/)(var&quot;##cse_binding#12&quot;, var&quot;##cse_binding#14&quot;)
-                  var&quot;##cse_binding#16&quot; = (*)(-1, var&quot;##cse_binding#15&quot;)
-                  var&quot;##cse_binding#17&quot; = (*)(-1, (getindex)(Ẋ, 1))
-                  var&quot;##cse_binding#18&quot; = (/)(var&quot;##cse_binding#17&quot;, var&quot;##cse_binding#7&quot;)
-                  var&quot;##cse_binding#19&quot; = (*)(-1, var&quot;##cse_binding#18&quot;)
-                  var&quot;##cse_binding#20&quot; = (+)((+)(var&quot;##cse_binding#16&quot;, var&quot;##cse_binding#19&quot;), (getindex)(F, 2))
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = var&quot;##cse_binding#10&quot;
-                          ˍ₋out[2] = var&quot;##cse_binding#20&quot;
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = 0
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#2&quot; = 1
+                  local var&quot;##cse#3&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#4&quot; = var&quot;##cse#3&quot;[var&quot;##cse#2&quot;]
+                  local var&quot;##cse#5&quot; = 2
+                  local var&quot;##cse#6&quot; = var&quot;##cse#3&quot;[var&quot;##cse#5&quot;]
+                  local var&quot;##cse#7&quot; = (*)(var&quot;##cse#4&quot;, var&quot;##cse#6&quot;)
+                  local var&quot;##cse#8&quot; = (/)(var&quot;##cse#2&quot;, var&quot;##cse#7&quot;)
+                  __miscₛᵧₘ2 = 3
+                  local var&quot;##cse#9&quot; = -1
+                  local var&quot;##cse#10&quot; = (/)(var&quot;##cse#9&quot;, var&quot;##cse#7&quot;)
+                  __miscₛᵧₘ3 = 4
+                  __miscₛᵧₘ5 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#1&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#8&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ2] = var&quot;##cse#10&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ3] = var&quot;##cse#1&quot;
+                              __miscₛᵧₘ4 = var&quot;##cse#0&quot;
+                          end)
               end
           end
-      end)), P = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :X, :V, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x1c162b4c, 0xe1f948a2, 0x25e7343c, 0x2a34bfa3, 0xf22f4fa4), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+      end)), ϕ = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :__argₛᵧₘ14106817612749734315, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xf024433a, 0xb0781c7f, 0xad3e49c9, 0xd2dc0ace, 0xb8ad2f48), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (*)((*)(-1, (getindex)(X, 1)), (getindex)(X, 2))
-                  var&quot;##cse_binding#2&quot; = (*)((getindex)(X, 1), (getindex)(X, 2))
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = 0
-                          ˍ₋out[2] = var&quot;##cse_binding#1&quot;
-                          ˍ₋out[3] = var&quot;##cse_binding#2&quot;
-                          ˍ₋out[4] = 0
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = __argₛᵧₘ14106817612749734315
+                  local var&quot;##cse#2&quot; = 1
+                  local var&quot;##cse#3&quot; = var&quot;##cse#1&quot;[var&quot;##cse#2&quot;]
+                  local var&quot;##cse#4&quot; = -1
+                  local var&quot;##cse#5&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#6&quot; = 2
+                  local var&quot;##cse#7&quot; = var&quot;##cse#5&quot;[var&quot;##cse#6&quot;]
+                  local var&quot;##cse#8&quot; = (log)(var&quot;##cse#7&quot;)
+                  local var&quot;##cse#9&quot; = (*)(var&quot;##cse#4&quot;, var&quot;##cse#8&quot;)
+                  local var&quot;##cse#10&quot; = var&quot;##cse#5&quot;[var&quot;##cse#2&quot;]
+                  local var&quot;##cse#11&quot; = (*)(var&quot;##cse#6&quot;, var&quot;##cse#10&quot;)
+                  local var&quot;##cse#12&quot; = (/)(var&quot;##cse#9&quot;, var&quot;##cse#11&quot;)
+                  local var&quot;##cse#13&quot; = (+)(var&quot;##cse#3&quot;, var&quot;##cse#12&quot;)
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#14&quot; = var&quot;##cse#1&quot;[var&quot;##cse#6&quot;]
+                  local var&quot;##cse#15&quot; = (log)(var&quot;##cse#10&quot;)
+                  local var&quot;##cse#16&quot; = (*)(var&quot;##cse#6&quot;, var&quot;##cse#7&quot;)
+                  local var&quot;##cse#17&quot; = (/)(var&quot;##cse#15&quot;, var&quot;##cse#16&quot;)
+                  local var&quot;##cse#18&quot; = (+)(var&quot;##cse#14&quot;, var&quot;##cse#17&quot;)
+                  __miscₛᵧₘ3 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#13&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#18&quot;
+                              __miscₛᵧₘ2 = var&quot;##cse#0&quot;
+                          end)
+              end
+          end
+      end)), ψ = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :__argₛᵧₘ14106817612749734315, :__argₛᵧₘ17555397774665617260, :__argₛᵧₘ13197797324139479716, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x29055aae, 0x8e6d6009, 0xed3f071f, 0xbb8a42af, 0xbc68e6f3), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
+          begin
+              begin
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = __argₛᵧₘ13197797324139479716
+                  local var&quot;##cse#2&quot; = 1
+                  local var&quot;##cse#3&quot; = var&quot;##cse#1&quot;[var&quot;##cse#2&quot;]
+                  local var&quot;##cse#4&quot; = -1
+                  local var&quot;##cse#5&quot; = __argₛᵧₘ17555397774665617260
+                  local var&quot;##cse#6&quot; = 2
+                  local var&quot;##cse#7&quot; = var&quot;##cse#5&quot;[var&quot;##cse#6&quot;]
+                  local var&quot;##cse#8&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#9&quot; = var&quot;##cse#8&quot;[var&quot;##cse#2&quot;]
+                  local var&quot;##cse#10&quot; = var&quot;##cse#8&quot;[var&quot;##cse#6&quot;]
+                  local var&quot;##cse#11&quot; = (*)(var&quot;##cse#6&quot;, var&quot;##cse#9&quot;, var&quot;##cse#10&quot;)
+                  local var&quot;##cse#12&quot; = (/)(var&quot;##cse#7&quot;, var&quot;##cse#11&quot;)
+                  local var&quot;##cse#13&quot; = (*)(var&quot;##cse#4&quot;, var&quot;##cse#12&quot;)
+                  local var&quot;##cse#14&quot; = (log)(var&quot;##cse#10&quot;)
+                  local var&quot;##cse#15&quot; = var&quot;##cse#5&quot;[var&quot;##cse#2&quot;]
+                  local var&quot;##cse#16&quot; = (*)(var&quot;##cse#4&quot;, var&quot;##cse#14&quot;, var&quot;##cse#15&quot;)
+                  local var&quot;##cse#17&quot; = (Base.literal_pow)(^, var&quot;##cse#9&quot;, (Val)(2))
+                  local var&quot;##cse#18&quot; = (*)(var&quot;##cse#6&quot;, var&quot;##cse#17&quot;)
+                  local var&quot;##cse#19&quot; = (/)(var&quot;##cse#16&quot;, var&quot;##cse#18&quot;)
+                  local var&quot;##cse#20&quot; = (*)(var&quot;##cse#4&quot;, var&quot;##cse#19&quot;)
+                  local var&quot;##cse#21&quot; = (+)(var&quot;##cse#3&quot;, var&quot;##cse#13&quot;, var&quot;##cse#20&quot;)
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#22&quot; = var&quot;##cse#1&quot;[var&quot;##cse#6&quot;]
+                  local var&quot;##cse#23&quot; = (*)(var&quot;##cse#4&quot;, var&quot;##cse#15&quot;)
+                  local var&quot;##cse#24&quot; = (/)(var&quot;##cse#23&quot;, var&quot;##cse#11&quot;)
+                  local var&quot;##cse#25&quot; = (*)(var&quot;##cse#4&quot;, var&quot;##cse#24&quot;)
+                  local var&quot;##cse#26&quot; = (log)(var&quot;##cse#9&quot;)
+                  local var&quot;##cse#27&quot; = (*)(var&quot;##cse#26&quot;, var&quot;##cse#7&quot;)
+                  local var&quot;##cse#28&quot; = (Base.literal_pow)(^, var&quot;##cse#10&quot;, (Val)(2))
+                  local var&quot;##cse#29&quot; = (*)(var&quot;##cse#6&quot;, var&quot;##cse#28&quot;)
+                  local var&quot;##cse#30&quot; = (/)(var&quot;##cse#27&quot;, var&quot;##cse#29&quot;)
+                  local var&quot;##cse#31&quot; = (*)(var&quot;##cse#4&quot;, var&quot;##cse#30&quot;)
+                  local var&quot;##cse#32&quot; = (+)(var&quot;##cse#22&quot;, var&quot;##cse#25&quot;, var&quot;##cse#31&quot;)
+                  __miscₛᵧₘ3 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#21&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#32&quot;
+                              __miscₛᵧₘ2 = var&quot;##cse#0&quot;
+                          end)
+              end
+          end
+      end)), P = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ40377381963576269, :__argₛᵧₘ18443658412461785035, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x6dceeaeb, 0x349a1154, 0xcb778b81, 0x50d86cf4, 0xd99f8d38), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
+          begin
+              begin
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = 0
+                  __miscₛᵧₘ1 = 2
+                  local var&quot;##cse#2&quot; = -1
+                  local var&quot;##cse#3&quot; = __argₛᵧₘ40377381963576269
+                  local var&quot;##cse#4&quot; = 1
+                  local var&quot;##cse#5&quot; = var&quot;##cse#3&quot;[var&quot;##cse#4&quot;]
+                  local var&quot;##cse#6&quot; = 2
+                  local var&quot;##cse#7&quot; = var&quot;##cse#3&quot;[var&quot;##cse#6&quot;]
+                  local var&quot;##cse#8&quot; = (*)(var&quot;##cse#2&quot;, var&quot;##cse#5&quot;, var&quot;##cse#7&quot;)
+                  __miscₛᵧₘ2 = 3
+                  local var&quot;##cse#9&quot; = (*)(var&quot;##cse#5&quot;, var&quot;##cse#7&quot;)
+                  __miscₛᵧₘ3 = 4
+                  __miscₛᵧₘ5 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#1&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ1] = var&quot;##cse#8&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ2] = var&quot;##cse#9&quot;
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ3] = var&quot;##cse#1&quot;
+                              __miscₛᵧₘ4 = var&quot;##cse#0&quot;
+                          end)
               end
           end
       end)))),)
@@ -496,4 +706,4 @@ sol = integrate(lprob, Gauss(1))
 using CairoMakie
 fig = lines(parent(sol.q[:,1]), parent(sol.q[:,2]);
     axis = (; xlabel = &quot;x₁&quot;, ylabel = &quot;x₂&quot;, title = &quot;Lotka-Volterra system in 2d&quot;),
-    figure = (; size = (800,600), fontsize = 22))</code></pre><p><img src="../lotka-volterra.svg" alt/></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../lagrangian/">« Lagrangian Systems</a><a class="docs-footer-nextpage" href="../caveats/">Caveats »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Saturday 26 December 2026 09:45">Saturday 26 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+    figure = (; size = (800,600), fontsize = 22))</code></pre><p><img src="../lotka-volterra.svg" alt/></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../lagrangian/">« Lagrangian Systems</a><a class="docs-footer-nextpage" href="../caveats/">Caveats »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 29 December 2026 15:55">Tuesday 29 December 2026</span>. Using Julia version 1.13.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

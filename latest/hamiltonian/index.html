@@ -13,42 +13,59 @@ q₀, p₀ = [0.5], [0.0]
 hprob = HODEProblem(ham_sys, tspan, tstep, q₀, p₀; parameters = params)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Geometric Equation Problem for Hamiltonian Ordinary Differential Equation (HODE)
 
  with vector fields
-   v = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :Q, :P, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x273fc906, 0xc1874cc9, 0xd979d429, 0xbe19e103, 0x76983d44), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
-          begin
-              <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                      <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                      ˍ₋out[1] = (getindex)(P, 1)
-                      <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                      ˍ₋out
-                  end
-          end
-      end))
-   f = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:ˍ₋out, :t, :Q, :P, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x7b1c7002, 0x09c61305, 0xaedb1ac8, 0x4d3db615, 0xa4e837a2), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:498 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:499 =#</span>
+   v = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ4074185051872485762, :__argₛᵧₘ13289676059536506743, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x5873165a, 0x529ace23, 0x3e7d3106, 0x018b59c9, 0xacf90f93), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (*)((*)(-1//1, params.k), (getindex)(Q, 1))
-                  <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1318 =#</span> @inbounds begin
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1310 =#</span>
-                          ˍ₋out[1] = var&quot;##cse_binding#1&quot;
-                          <span class="sgr90">#= /home/runner/.julia/packages/SymbolicUtils/w1WmY/src/code.jl:1316 =#</span>
-                          ˍ₋out
-                      end
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = __argₛᵧₘ13289676059536506743
+                  local var&quot;##cse#2&quot; = 1
+                  local var&quot;##cse#3&quot; = var&quot;##cse#1&quot;[var&quot;##cse#2&quot;]
+                  __miscₛᵧₘ2 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#3&quot;
+                              __miscₛᵧₘ1 = var&quot;##cse#0&quot;
+                          end)
+              end
+          end
+      end))
+   f = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ8934349382597410154, :__argₛᵧₘ10097745239527251425, :__argₛᵧₘ4074185051872485762, :__argₛᵧₘ13289676059536506743, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xfda2b7d3, 0xc0ef6f73, 0xba1f1147, 0x356dda6d, 0xce5f0c61), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:560 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:561 =#</span>
+          begin
+              begin
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ8934349382597410154
+                  __miscₛᵧₘ0 = 1
+                  local var&quot;##cse#1&quot; = -1//1
+                  local var&quot;##cse#2&quot; = __argₛᵧₘ4074185051872485762
+                  local var&quot;##cse#3&quot; = 1
+                  local var&quot;##cse#4&quot; = var&quot;##cse#2&quot;[var&quot;##cse#3&quot;]
+                  local var&quot;##cse#5&quot; = params.k
+                  local var&quot;##cse#6&quot; = (*)(var&quot;##cse#1&quot;, var&quot;##cse#4&quot;, var&quot;##cse#5&quot;)
+                  __miscₛᵧₘ2 = <span class="sgr90">#= line 0 =#</span> @inbounds(begin
+                              var&quot;##cse#0&quot;[__miscₛᵧₘ0] = var&quot;##cse#6&quot;
+                              __miscₛᵧₘ1 = var&quot;##cse#0&quot;
+                          end)
               end
           end
       end))
 
- Hamiltonian: H = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:t, :Q, :P, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0x5f6dfe8c, 0xdec1c5ad, 0x5aa3427d, 0xb16419fd, 0x1ea5c512), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:209 =#</span> @inbounds begin
-          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/GjONu/src/build_function.jl:210 =#</span>
+ Hamiltonian: H = RuntimeGeneratedFunctions.RuntimeGeneratedFunction{(:__argₛᵧₘ10097745239527251425, :__argₛᵧₘ4074185051872485762, :__argₛᵧₘ13289676059536506743, :params), EulerLagrange.var&quot;#_RGF_ModTag&quot;, EulerLagrange.var&quot;#_RGF_ModTag&quot;, (0xa6b350f4, 0x3e00bdb0, 0xcd6b0c61, 0x98faad0c, 0xe97880c5), Expr}(:(<span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:251 =#</span> @inbounds begin
+          <span class="sgr90">#= /home/runner/.julia/packages/Symbolics/ZfD3s/src/build_function.jl:252 =#</span>
           begin
               begin
-                  var&quot;##cse_binding#1&quot; = (Base.literal_pow)(^, (getindex)(P, 1), (Val)(2))
-                  var&quot;##cse_binding#2&quot; = (/)(var&quot;##cse_binding#1&quot;, 2)
-                  var&quot;##cse_binding#3&quot; = (Base.literal_pow)(^, (getindex)(Q, 1), (Val)(2))
-                  var&quot;##cse_binding#4&quot; = (*)((*)(1//2, params.k), var&quot;##cse_binding#3&quot;)
-                  var&quot;##cse_binding#5&quot; = (+)(var&quot;##cse_binding#2&quot;, var&quot;##cse_binding#4&quot;)
-                  var&quot;##cse_binding#5&quot;
+                  local var&quot;##cse#0&quot; = __argₛᵧₘ13289676059536506743
+                  local var&quot;##cse#1&quot; = 1
+                  local var&quot;##cse#2&quot; = var&quot;##cse#0&quot;[var&quot;##cse#1&quot;]
+                  local var&quot;##cse#3&quot; = (Base.literal_pow)(^, var&quot;##cse#2&quot;, (Val)(2))
+                  local var&quot;##cse#4&quot; = 2
+                  local var&quot;##cse#5&quot; = (/)(var&quot;##cse#3&quot;, var&quot;##cse#4&quot;)
+                  local var&quot;##cse#6&quot; = 1//2
+                  local var&quot;##cse#7&quot; = __argₛᵧₘ4074185051872485762
+                  local var&quot;##cse#8&quot; = var&quot;##cse#7&quot;[var&quot;##cse#1&quot;]
+                  local var&quot;##cse#9&quot; = (Base.literal_pow)(^, var&quot;##cse#8&quot;, (Val)(2))
+                  local var&quot;##cse#10&quot; = params.k
+                  local var&quot;##cse#11&quot; = (*)(var&quot;##cse#6&quot;, var&quot;##cse#9&quot;, var&quot;##cse#10&quot;)
+                  local var&quot;##cse#12&quot; = (+)(var&quot;##cse#5&quot;, var&quot;##cse#11&quot;)
               end
           end
       end))
@@ -69,4 +86,4 @@ sol = integrate(hprob, Gauss(1))
 using CairoMakie
 fig = lines(parent(sol.q[:,1]), parent(sol.p[:,1]);
     axis = (; xlabel = &quot;q₁&quot;, ylabel = &quot;p₁&quot;, title = &quot;Harmonic Oscillator&quot;),
-    figure = (; size = (800,600), fontsize = 22))</code></pre><p><img src="../harmonic-oscillator-hamiltonian.svg" alt/></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../">« Home</a><a class="docs-footer-nextpage" href="../lagrangian/">Lagrangian Systems »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Saturday 26 December 2026 09:45">Saturday 26 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+    figure = (; size = (800,600), fontsize = 22))</code></pre><p><img src="../harmonic-oscillator-hamiltonian.svg" alt/></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../">« Home</a><a class="docs-footer-nextpage" href="../lagrangian/">Lagrangian Systems »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 29 December 2026 15:55">Tuesday 29 December 2026</span>. Using Julia version 1.13.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
