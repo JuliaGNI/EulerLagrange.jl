@@ -13,6 +13,16 @@ fact loses exactly the reasoning that makes it worth keeping.
 
 ## [Unreleased]
 
+## [0.5.4] — 2026-12-29
+
+### Bug Fixes
+
+- **Generated functions for parameterized systems work with `Symbolics` 7.56.3+ (`fast_toexpr` codegen).**
+  `substitute_parameters` now identifies parameter arguments from the trailing `length(params)`
+  slots of the generated signature instead of matching `kₚ` symbol names, so hashed argument names
+  (`__argₛᵧₘ…`) are stripped from the signature and rewritten to `params.k` in the body without
+  causing a `BoundsError` on evaluation.
+
 ### Changed
 
 - Added `test/quality/explicit_imports.jl` using `ExplicitImports.test_explicit_imports` (with
