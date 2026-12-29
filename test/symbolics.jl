@@ -56,6 +56,14 @@ sparams = symbolize(params)
     @test rw_empty.args[1] == :((__argₛᵧₘ1, __argₛᵧₘ2, params))
     @test generate_code(rw_empty)(2.0, 3.0, NamedTuple()) == 5.0
 
+    # Boundary case: zero non-parameter arguments (`length(all_args) == nparams`)
+    only_params = :(function (mₚ, kₚ)
+        mₚ + kₚ
+    end)
+    rw_only = substitute_parameters(only_params, (m = 1, k = 2))
+    @test rw_only.args[1] == :((params,))
+    @test generate_code(rw_only)((m = 3.0, k = 4.0)) == 7.0
+
     # Invalid inputs fail loudly
     @test_throws r"^substitute_parameters expects" substitute_parameters(
         :(x + 1), (a = 1,))
@@ -74,7 +82,8 @@ end
 # Exercise `SymbolicUtils.Code.fast_toexpr` directly so parameterized systems are verified against
 # hashed argument names regardless of which codegen path `Symbolics.build_function` selects.
 const _SU = Symbolics.SymbolicUtils
-if isdefined(_SU.Code, :fast_toexpr) && isdefined(Symbolics, :VartypeT)
+if isdefined(_SU.Code, :fast_toexpr) && isdefined(_SU, :IRStructure) &&
+   isdefined(_SU, :populate_ir!) && isdefined(Symbolics, :VartypeT)
     @testset "substitute_parameters with fast_toexpr output" begin
         function build_fast(eq, args...)
             ir = _SU.IRStructure{Symbolics.VartypeT}()
