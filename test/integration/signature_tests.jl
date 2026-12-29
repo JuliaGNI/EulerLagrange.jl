@@ -9,7 +9,7 @@ using Test
 #
 # With `cse = false`, `build_function` keeps the symbolic variable names (`ˍ₋out` being the in-place
 # output buffer and `params` the parameter tuple appended by `substitute_parameters`), so the exact
-# name tuple is pinned. With `cse = true`, `Symbolics` 7.56.3+ emits generated `__argₛᵧₘ…` names,
+# name tuple is pinned. With `cse = true`, `fast_toexpr` emits generated `__argₛᵧₘ…` names,
 # so arity, uniqueness, and the trailing `:params` slot are pinned for both parameterless and
 # parameterized systems. The callers these must satisfy live in GeometricEquations:
 # `_get_*(::LODE, params)` in `src/odes/lode.jl` and `_get_*(::LDAE, params)` in `src/daes/ldae.jl`.

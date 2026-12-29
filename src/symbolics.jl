@@ -20,25 +20,30 @@ function substitute_parameters(code, params)
     Meta.isexpr(code, :function, 2) && Meta.isexpr(code.args[1], :tuple) ||
         error("substitute_parameters expects `function (args...) ... end`, got $(repr(code))")
 
-    all_args = code.args[1].args
+    all_args = (code.args[1]::Expr).args
     nparams = length(params)
     length(all_args) >= nparams ||
         throw(ArgumentError(
             "substitute_parameters expected at least $(nparams) argument(s) in the generated " *
             "function, got $(length(all_args))"))
 
-    param_args = all_args[(end - nparams + 1):end]
+    param_args = @view all_args[(end - nparams + 1):end]
     all(a -> a isa Symbol, param_args) ||
         throw(ArgumentError(
-            "substitute_parameters expected plain symbol parameter arguments, got $(repr(param_args))"))
+            "substitute_parameters expected plain symbol parameter arguments, got $(repr(collect(param_args)))"))
 
-    arguments = all_args[1:(end - nparams)]
-    signature = Expr(:tuple, arguments..., :params)
+    signature = Expr(:tuple)
+    sizehint!(signature.args, length(all_args) - nparams + 1)
+    append!(signature.args, @view all_args[1:(end - nparams)])
+    push!(signature.args, :params)
 
     isempty(param_args) && return Expr(:function, signature, code.args[2])
 
-    substitutions = Dict{Symbol, Expr}(
-        arg => :(params.$k) for (arg, k) in zip(param_args, keys(params)))
+    substitutions = Dict{Symbol, Expr}()
+    sizehint!(substitutions, nparams)
+    for (arg, k) in zip(param_args, keys(params))
+        substitutions[arg::Symbol] = :(params.$k)
+    end
 
     return Expr(:function, signature, substitute_symbols(code.args[2], substitutions))
 end

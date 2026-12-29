@@ -31,7 +31,7 @@ sparams = symbolize(params)
     f_classic = generate_code(rw_classic)
     @test f_classic(0.0, [2.0], [3.0], (m = 4.0, k = 5.0)) == 9.0 / 8.0 + 10.0
 
-    # `fast_toexpr` hashed naming (`__argₛᵧₘ…`, Symbolics 7.56.3+)
+    # `fast_toexpr` hashed argument naming (`__argₛᵧₘ…`)
     hashed = :(function (__argₛᵧₘ1, __argₛᵧₘ2, __argₛᵧₘ3, __argₛᵧₘ4, __argₛᵧₘ5, __argₛᵧₘ6)
         local c0 = __argₛᵧₘ1
         local c1 = __argₛᵧₘ4
@@ -57,7 +57,7 @@ sparams = symbolize(params)
     @test generate_code(rw_empty)(2.0, 3.0, NamedTuple()) == 5.0
 
     # Invalid inputs fail loudly
-    @test_throws r"^ErrorException: substitute_parameters expects" substitute_parameters(
+    @test_throws r"^substitute_parameters expects" substitute_parameters(
         :(x + 1), (a = 1,))
     @test_throws r"^ArgumentError: substitute_parameters expected at least 2" substitute_parameters(
         :(function (a,)
@@ -71,9 +71,8 @@ sparams = symbolize(params)
         (k = 1,))
 end
 
-# Exercise `SymbolicUtils.Code.fast_toexpr` directly — the generator `Symbolics` 7.56.3 uses for
-# `cse = true` — so parameterized systems are verified against hashed argument names even when an
-# older `Symbolics` is resolved.
+# Exercise `SymbolicUtils.Code.fast_toexpr` directly so parameterized systems are verified against
+# hashed argument names regardless of which codegen path `Symbolics.build_function` selects.
 const _SU = Symbolics.SymbolicUtils
 if isdefined(_SU.Code, :fast_toexpr) && isdefined(Symbolics, :VartypeT)
     @testset "substitute_parameters with fast_toexpr output" begin
