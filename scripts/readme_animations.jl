@@ -1,6 +1,6 @@
 #!/usr/bin/env julia
 # Generate dark- and light-mode README animations for EulerLagrange.jl:
-# symbolically derived double-pendulum Euler-Lagrange equations integrated with
+# symbolically derived double-pendulum Hamilton's equations integrated with
 # symplectic Gauss(2) versus classical explicit RK4.
 #
 # Usage:
@@ -10,7 +10,6 @@
 using CairoMakie
 using EulerLagrange
 using GeometricIntegrators
-using LinearAlgebra
 
 const IMG2WEBP = something(Sys.which("img2webp"), "/opt/homebrew/bin/img2webp")
 
@@ -24,8 +23,6 @@ struct ThemeSpec
     subtext::String
     geo::String
     std::String
-    accent::String
-    rod_fade::Float64
 end
 
 const DARK_THEME = ThemeSpec(
@@ -37,9 +34,7 @@ const DARK_THEME = ThemeSpec(
     "#E6EDF3",
     "#94A2B6",
     "#38BDF8",
-    "#FB923C",
-    "#A78BFA",
-    0.55
+    "#FB923C"
 )
 
 const LIGHT_THEME = ThemeSpec(
@@ -51,9 +46,7 @@ const LIGHT_THEME = ThemeSpec(
     "#0F172A",
     "#54647B",
     "#0284C7",
-    "#EA580C",
-    "#7C3AED",
-    0.50
+    "#EA580C"
 )
 
 function parse_args(args)
@@ -61,11 +54,12 @@ function parse_args(args)
     keyframes_only = false
     i = 1
     while i <= length(args)
-        if args[i] == "--results-dir" && i < length(args)
-            results_dir = args[i + 1]
+        if args[i] == "--results-dir"
+            i < length(args) || error("--results-dir requires a value.")
+            results_dir = String(args[i + 1])
             i += 2
         elseif startswith(args[i], "--results-dir=")
-            results_dir = split(args[i], "="; limit = 2)[2]
+            results_dir = String(split(args[i], "="; limit = 2)[2])
             i += 1
         elseif args[i] == "--keyframes-only"
             keyframes_only = true
@@ -181,16 +175,7 @@ function compute_double_pendulum()
     params = (m₁ = 1.0, m₂ = 1.0, l₁ = 1.0, l₂ = 1.0, g = 9.81)
     sp = symbolize(params)
 
-    c = cos(q[1] - q[2])
-    s = sin(q[1] - q[2])
-    denom = sp.m₂ * sp.l₁^2 * sp.l₂^2 * (sp.m₁ + sp.m₂ * s^2)
-    H = 0.5 * (
-        sp.m₂ * sp.l₂^2 * p[1]^2 +
-        (sp.m₁ + sp.m₂) * sp.l₁^2 * p[2]^2 -
-        2.0 * sp.m₂ * sp.l₁ * sp.l₂ * c * p[1] * p[2]
-    ) / denom - (sp.m₁ + sp.m₂) * sp.g * sp.l₁ * cos(q[1]) -
-        sp.m₂ * sp.g * sp.l₂ * cos(q[2])
-
+    H = double_pendulum_energy(q, p, sp)
     ham_sys = EulerLagrange.HamiltonianSystem(H, t, q, p, sp)
     fns = functions(ham_sys)
 
@@ -213,22 +198,23 @@ function compute_double_pendulum()
 
     ts = collect(sol_geo.t)
     t_idxs = collect(eachindex(sol_geo.t))
-    n = length(ts)
-    q_geo = [collect(sol_geo.q[i]) for i in t_idxs]
-    p_geo = [collect(sol_geo.p[i]) for i in t_idxs]
-
-    q_rk4 = [collect(sol_rk4.q[i][1:2]) for i in t_idxs]
-    p_rk4 = [collect(sol_rk4.q[i][3:4]) for i in t_idxs]
 
     H0 = double_pendulum_energy(q₀, p₀, params)
     H_scale = abs(H0) + 2.0 * (params.m₁ + params.m₂) * params.g * params.l₁
-    err_geo = [max(abs(double_pendulum_energy(q_geo[i], p_geo[i], params) - H0) / H_scale, 1e-16)
-               for i in 1:n]
-    err_rk4 = [max(abs(double_pendulum_energy(q_rk4[i], p_rk4[i], params) - H0) / H_scale, 1e-16)
-               for i in 1:n]
+    err_geo = [max(
+                   abs(double_pendulum_energy(sol_geo.q[i], sol_geo.p[i], params) - H0) /
+                   H_scale, 1e-16)
+               for i in t_idxs]
+    err_rk4 = [max(
+                   abs(double_pendulum_energy(
+                       @view(sol_rk4.q[i][1:2]), @view(sol_rk4.q[i][3:4]), params) - H0) /
+                   H_scale,
+                   1e-16
+               )
+               for i in t_idxs]
 
-    xy_geo = [pendulum_xy(q_geo[i][1], q_geo[i][2], params) for i in 1:n]
-    xy_rk4 = [pendulum_xy(q_rk4[i][1], q_rk4[i][2], params) for i in 1:n]
+    xy_geo = [pendulum_xy(sol_geo.q[i][1], sol_geo.q[i][2], params) for i in t_idxs]
+    xy_rk4 = [pendulum_xy(sol_rk4.q[i][1], sol_rk4.q[i][2], params) for i in t_idxs]
 
     return (; ts, params, xy_geo, xy_rk4, err_geo, err_rk4, Δt)
 end
@@ -343,7 +329,7 @@ function render_double_pendulum(data, th::ThemeSpec, outdir::String; keyframes_o
     )
     style_axis!(ax_err, th)
     xlims!(ax_err, 0.0, data.ts[end])
-    ymin = 10.0^floor(log10(min(minimum(data.err_geo[2:end]), 1e-8)))
+    ymin = 10.0^floor(log10(min(minimum(@view(data.err_geo[2:end])), 1e-8)))
     ymax = 10.0^ceil(log10(max(maximum(data.err_rk4), 1e-1)) + 0.4)
     ylims!(ax_err, max(ymin, 1e-12), min(ymax, 10.0))
 
@@ -383,17 +369,17 @@ function render_double_pendulum(data, th::ThemeSpec, outdir::String; keyframes_o
         return out
     end
 
-    frame_dir = mktempdir()
-    frame_paths = String[]
-    for k in 1:n_frames
-        k_obs[] = k
-        fp = joinpath(frame_dir, "frame_$(lpad(k, 4, '0')).png")
-        save(fp, fig; px_per_unit = 1.25)
-        push!(frame_paths, fp)
-    end
     out = joinpath(outdir, "double_pendulum_$(th.name).webp")
-    encode_webp(frame_paths, out, 24)
-    rm(frame_dir; recursive = true, force = true)
+    mktempdir() do frame_dir
+        frame_paths = String[]
+        for k in 1:n_frames
+            k_obs[] = k
+            fp = joinpath(frame_dir, "frame_$(lpad(k, 4, '0')).png")
+            save(fp, fig; px_per_unit = 1.25)
+            push!(frame_paths, fp)
+        end
+        encode_webp(frame_paths, out, 24)
+    end
     return out
 end
 
