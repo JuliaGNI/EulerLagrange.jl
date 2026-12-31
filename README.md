@@ -1,76 +1,166 @@
-# EulerLagrange
+# EulerLagrange.jl
 
 [![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://JuliaGNI.github.io/EulerLagrange.jl/stable)
 [![Latest](https://img.shields.io/badge/docs-latest-blue.svg)](https://JuliaGNI.github.io/EulerLagrange.jl/latest)
-[![Build Status](https://github.com/JuliaGNI/EulerLagrange.jl/workflows/CI/badge.svg)](https://github.com/JuliaGNI/EulerLagrange.jl/actions)
+[![Build Status](https://github.com/JuliaGNI/EulerLagrange.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/JuliaGNI/EulerLagrange.jl/actions/workflows/CI.yml?query=branch%3Amain)
 [![Coverage](https://codecov.io/gh/JuliaGNI/EulerLagrange.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/JuliaGNI/EulerLagrange.jl)
 
-This package generates code for the Euler-Lagrange equations as well as Hamilton's equations for [GeometricIntegrators.jl](https://github.com/JuliaGNI/GeometricIntegrators.jl) and related packages.
-
+*EulerLagrange.jl* symbolically derives Euler–Lagrange equations (for regular and degenerate Lagrangians) and Hamilton's equations via [Symbolics.jl](https://github.com/JuliaSymbolics/Symbolics.jl) and compiles them into callable Julia functions with [RuntimeGeneratedFunctions.jl](https://github.com/SciML/RuntimeGeneratedFunctions.jl). It wraps the generated vector fields, two-forms, constraints, and invariants into [GeometricEquations.jl](https://github.com/JuliaGNI/GeometricEquations.jl) equation and problem types for numerical integration with [GeometricIntegrators.jl](https://github.com/JuliaGNI/GeometricIntegrators.jl).
 
 ## Installation
 
-*EulerLagrange.jl* and all of its dependencies can be installed via the Julia REPL by typing 
+EulerLagrange.jl requires Julia 1.12 or later. Install it with the Julia package manager:
+
+```julia
+using Pkg
+Pkg.add("EulerLagrange")
 ```
-]add EulerLagrange
-```
 
-## Basic usage
+## Overview and Supported Systems
 
-Using EulerLagrange.jl is very simple and typically consists of four to five steps:
+Every workflow follows the same pipeline:
 
-1) Obtain symbolic variables for a Lagrangian or Hamiltonian system of a given dimension.
-2) Obtain a symbolic representation of the parameters of the system if it has any.
-3) Build the Lagrangian or Hamiltonian using those symbolic variables and parameters.
-4) Construct a `LagrangianSystem` or `HamiltonianSystem`, which is where the actual code generation happens.
-5) Generate a `LODEProblem` or `HODEProblem` that can then be solved with [GeometricIntegrators.jl](https://github.com/JuliaGNI/GeometricIntegrators.jl).
+1. Create symbolic state variables (`lagrangian_variables` or `hamiltonian_variables`).
+2. Optionally convert a `NamedTuple` of numeric, array, or tuple parameters into symbolic parameters with `symbolize`.
+3. Express the Lagrangian or Hamiltonian in terms of those symbolic variables and parameters.
+4. Construct a system object, which differentiates the expression and compiles runtime-generated functions for all equations and auxiliary quantities.
+5. Wrap the system in a [GeometricEquations.jl](https://github.com/JuliaGNI/GeometricEquations.jl) equation or problem type and integrate it with [GeometricIntegrators.jl](https://github.com/JuliaGNI/GeometricIntegrators.jl).
 
-In the following, we showcase this procedure for a particle in a square potential.
+| System constructor | Formulation | Derived quantities | Generated types |
+|:--|:--|:--|:--|
+| `LagrangianSystem(L, t, x, v[, params])` | Regular Lagrangian $L(t, x, v)$ | $\vartheta, f, g$, residual `EL`, $2n \times 2n$ two-form $\omega$, Hessian $M$, constraints $\phi, \psi$ | `LODE`, `LODEProblem` |
+| `DegenerateLagrangianSystem(K, H, t, x, v[, params])` | Degenerate Lagrangian $L = K - H$ | $\vartheta, f, g$, $n \times n$ two-form $\omega$, inverse $\sigma$, vector field $\dot{x} = \sigma \nabla H$, constraints $\phi, \psi$, invariant $H$ | `ODE`, `ODEProblem`, `LODE`, `LODEProblem`, `LDAE`, `LDAEProblem` |
+| `HamiltonianSystem(H, t, q, p[, params])` | Hamiltonian $H(t, q, p)$ | Vector fields $v, f, \dot{z}$ and residuals `EH`, `EHq`, `EHp` | `HODE`, `HODEProblem` |
 
-Before any use, we need to load `EulerLagrange`:
+## Usage Examples
+
+Both `EulerLagrange` and `GeometricIntegrators` export `LagrangianSystem`, `DegenerateLagrangianSystem`, and `HamiltonianSystem`, so qualify those constructors with `EulerLagrange.` when both packages are loaded with `using`.
+
+### Regular Lagrangian System
+
+For a one-dimensional particle in a quadratic potential $L(x, v) = \frac{1}{2} v \cdot v - \frac{1}{2} x \cdot x$:
+
 ```julia
 using EulerLagrange
-```
+using GeometricIntegrators
+using LinearAlgebra
 
-Next, we generate symbolic variables for a one-dimensional system:
-```julia
 t, x, v = lagrangian_variables(1)
-```
-
-With those variables, we can construct a Lagrangian
-```julia
 L = v ⋅ v / 2 - x ⋅ x / 2
-```
+lag_sys = EulerLagrange.LagrangianSystem(L, t, x, v)
 
-This Lagrangian together with the symbolic variables is then used to construct a `LagrangianSystem`:
-```julia
-lag_sys = LagrangianSystem(L, t, x, v)
-```
-
-The constructor computes the Euler-Lagrange equations and generates the corresponding Julia code.
-In the last step, we can now construct a `LODEProblem` from the `LagrangianSystem` and some appropriate initial conditions, a time span to integrate over and a time step:
-```julia
 tspan = (0.0, 10.0)
 tstep = 0.01
-
 q₀ = [1.0]
 p₀ = [0.5]
 
 lprob = LODEProblem(lag_sys, tspan, tstep, q₀, p₀)
+sol = integrate(lprob, Gauss(1))
 ```
 
-Should we fancy so, we can integrate this system using GeometricIntegrators:
+### Symbolic Parameters
+
+Use `symbolize` on a `NamedTuple` of reference parameter values (numbers, arrays, or tuples) to build symbolic parameters. Pass the symbolic parameters to the system constructor and concrete values to the problem constructor via `parameters`:
+
 ```julia
-using GeometricIntegrators
-integrate(lprob, ExplicitMidpoint())
+params = (α = 5.0,)
+sparams = symbolize(params)
+
+L = v ⋅ v / 2 - sparams.α * (x ⋅ x) / 2
+lag_sys = EulerLagrange.LagrangianSystem(L, t, x, v, sparams)
+lprob = LODEProblem(lag_sys, tspan, tstep, q₀, p₀; parameters = params)
+sol = integrate(lprob, Gauss(1))
 ```
 
+### Hamiltonian System
+
+For a harmonic oscillator $H(q, p) = \frac{1}{2} p \cdot p + \frac{1}{2} k \, (q \cdot q)$:
+
+```julia
+using EulerLagrange
+using GeometricIntegrators
+using LinearAlgebra
+
+t, q, p = hamiltonian_variables(1)
+params = (k = 0.5,)
+sparams = symbolize(params)
+
+H = p ⋅ p / 2 + sparams.k * (q ⋅ q) / 2
+ham_sys = EulerLagrange.HamiltonianSystem(H, t, q, p, sparams)
+
+hprob = HODEProblem(ham_sys, (0.0, 10.0), 0.01, [0.5], [0.0]; parameters = params)
+sol = integrate(hprob, Gauss(1))
+```
+
+### Degenerate Lagrangian System
+
+A degenerate Lagrangian of the form $L(x, v) = K(x, v) - H(x)$ produces `ODEProblem`, `LODEProblem`, and `LDAEProblem` instances with the Hamiltonian $H$ attached as an invariant. For the two-dimensional Lotka–Volterra system:
+
+```julia
+using EulerLagrange
+using GeometricIntegrators
+using LinearAlgebra
+
+t, x, v = lagrangian_variables(2)
+params = (a₁ = -1.0, a₂ = -1.0, b₁ = 1.0, b₂ = 2.0)
+sparams = symbolize(params)
+
+ϑ(x, p) = [log(x[2]) / x[1] / 2, -log(x[1]) / x[2] / 2]
+H(x, p) = p.a₁ * x[1] + p.a₂ * x[2] + p.b₁ * log(x[1]) + p.b₂ * log(x[2])
+
+deg_sys = EulerLagrange.DegenerateLagrangianSystem(ϑ(x, sparams) ⋅ v, H(x, sparams), t, x, v, sparams)
+
+tspan = (0.0, 10.0)
+tstep = 0.01
+q₀ = [2.0, 1.0]
+p₀ = ϑ(q₀, params)
+λ₀ = zero(q₀)
+
+oprob = ODEProblem(deg_sys, tspan, tstep, q₀; parameters = params)
+lprob = LODEProblem(deg_sys, tspan, tstep, q₀, p₀; parameters = params)
+dprob = LDAEProblem(deg_sys, tspan, tstep, q₀, p₀, λ₀; parameters = params)
+sol = integrate(lprob, Gauss(1))
+```
+
+## Code Generation Options and Inspection
+
+All three system constructors (`LagrangianSystem`, `DegenerateLagrangianSystem`, `HamiltonianSystem`) accept four keyword arguments controlling symbolic preprocessing and code generation:
+
+- `simplify = false`: apply `Symbolics.simplify` before differentiating (and to $\sigma$ and $\dot{x}$ in `DegenerateLagrangianSystem`). Off by default because simplification typically increases both build and evaluation cost.
+- `scalarize = true`: apply `Symbolics.scalarize` to expand array expressions into scalar components.
+- `cse = true`: enable common subexpression elimination in `Symbolics.build_function`.
+- `nanmath = false`: emit `NaNMath` variants of functions such as `log`, `sqrt`, and `^`. Off by default so out-of-domain inputs throw a `DomainError` rather than propagating `NaN`.
+
+Every system object supports inspection through exported accessors:
+
+- `lagrangian(sys)` or `hamiltonian(sys)`: symbolic Lagrangian or Hamiltonian expression.
+- `variables(sys)`: tuple of symbolic variables `(t, x, v)` or `(t, q, p)`.
+- `parameters(sys)`: symbolic parameter `NamedTuple`.
+- `equations(sys)`: `NamedTuple` of symbolic expressions (such as `L`, `EL`, `ϑ`, `f`, `g`, `ω`, `M`, `ϕ`, `ψ`, or `H`, `EH`, `v`, `f`, `ż`).
+- `functions(sys)`: `NamedTuple` of compiled runtime-generated functions for the system's equations, vector fields, two-forms, and constraints.
+
+See the [Caveats](https://JuliaGNI.github.io/EulerLagrange.jl/stable/caveats/) page for guidelines on writing clean symbolic expressions (such as `x ⋅ x` instead of `x' * x` and `α * (x ⋅ x)` instead of `α * x ⋅ x`) and on passing initial-guess vector fields via the `v̄` and `f̄` keyword arguments on `LODE`, `LODEProblem`, `LDAE`, and `LDAEProblem`.
+
+## Documentation
+
+Full documentation is hosted online:
+
+- [Stable documentation](https://JuliaGNI.github.io/EulerLagrange.jl/stable)
+- [Latest documentation](https://JuliaGNI.github.io/EulerLagrange.jl/latest)
+
+Topic pages:
+
+- [Hamiltonian Systems](https://JuliaGNI.github.io/EulerLagrange.jl/stable/hamiltonian/)
+- [Lagrangian Systems](https://JuliaGNI.github.io/EulerLagrange.jl/stable/lagrangian/)
+- [Degenerate Lagrangian Systems](https://JuliaGNI.github.io/EulerLagrange.jl/stable/degenerate_lagrangian/)
+- [Caveats](https://JuliaGNI.github.io/EulerLagrange.jl/stable/caveats/)
+- [Library](https://JuliaGNI.github.io/EulerLagrange.jl/stable/library/)
 
 ## References
 
 If you use EulerLagrange.jl in your work, please consider citing it by
 
-```
+```bibtex
 @misc{Kraus:2023:EulerLagrange,
   title={EulerLagrange.jl: Code generation for Euler-Lagrange equations in Julia},
   author={Kraus, Michael},
@@ -80,41 +170,6 @@ If you use EulerLagrange.jl in your work, please consider citing it by
 }
 ```
 
+## Contributing
 
-## Development
-
-### Git hooks
-
-Two hooks live in `.githooks`. They are **not active in a fresh clone** — `core.hooksPath` is local
-configuration and does not travel with a push — so enable them once per clone:
-
-```sh
-git config core.hooksPath .githooks
-```
-
-**`pre-commit`** acts on **staged `.jl` files only**, and exits immediately when a commit stages
-none, so a documentation- or workflow-only commit is not slowed down by it:
-
-- **JuliaFormatter `--check`**, honouring this repository's own `.JuliaFormatter.toml` — **blocks**
-  the commit. Formatting is mechanical and always fixable.
-- **`fatou lint`**, when `fatou` is installed — **advisory only**, and deliberately so: its
-  `unused-import` rule does not follow `include`, so it flags the load-bearing imports of every
-  module file.
-- **`using <Package>`**, which catches a syntax error or a broken `include` — **blocks**.
-
-**`pre-push`** runs the full test suite with `--check-bounds=auto`, but **only when pushing to
-`main` or `master`**; a topic branch is left to CI. It prints nothing for **10–30 minutes**, which
-looks exactly like a network hang and is not one. If you do interrupt it, check for an orphaned
-Julia process that the killed hook left behind.
-
-Either hook can be bypassed for a single command with `--no-verify`, for a change you know it does
-not apply to:
-
-```sh
-git commit --no-verify
-git push --no-verify
-```
-
-The hooks are generated from one shared copy and are byte-identical across the related
-repositories, so edit them there rather than here — a local edit is silently undone by the next
-install.
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for git-hook setup.
