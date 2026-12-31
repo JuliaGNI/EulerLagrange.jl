@@ -34,6 +34,8 @@ Every workflow follows the same pipeline:
 
 ## Usage Examples
 
+Both `EulerLagrange` and `GeometricIntegrators` export `LagrangianSystem`, `DegenerateLagrangianSystem`, and `HamiltonianSystem`, so qualify those constructors with `EulerLagrange.` when both packages are loaded with `using`.
+
 ### Regular Lagrangian System
 
 For a one-dimensional particle in a quadratic potential $L(x, v) = \frac{1}{2} v \cdot v - \frac{1}{2} x \cdot x$:
@@ -45,7 +47,7 @@ using LinearAlgebra
 
 t, x, v = lagrangian_variables(1)
 L = v ⋅ v / 2 - x ⋅ x / 2
-lag_sys = LagrangianSystem(L, t, x, v)
+lag_sys = EulerLagrange.LagrangianSystem(L, t, x, v)
 
 tspan = (0.0, 10.0)
 tstep = 0.01
@@ -65,7 +67,7 @@ params = (α = 5.0,)
 sparams = symbolize(params)
 
 L = v ⋅ v / 2 - sparams.α * (x ⋅ x) / 2
-lag_sys = LagrangianSystem(L, t, x, v, sparams)
+lag_sys = EulerLagrange.LagrangianSystem(L, t, x, v, sparams)
 lprob = LODEProblem(lag_sys, tspan, tstep, q₀, p₀; parameters = params)
 sol = integrate(lprob, Gauss(1))
 ```
@@ -84,7 +86,7 @@ params = (k = 0.5,)
 sparams = symbolize(params)
 
 H = p ⋅ p / 2 + sparams.k * (q ⋅ q) / 2
-ham_sys = HamiltonianSystem(H, t, q, p, sparams)
+ham_sys = EulerLagrange.HamiltonianSystem(H, t, q, p, sparams)
 
 hprob = HODEProblem(ham_sys, (0.0, 10.0), 0.01, [0.5], [0.0]; parameters = params)
 sol = integrate(hprob, Gauss(1))
@@ -106,7 +108,7 @@ sparams = symbolize(params)
 ϑ(x, p) = [log(x[2]) / x[1] / 2, -log(x[1]) / x[2] / 2]
 H(x, p) = p.a₁ * x[1] + p.a₂ * x[2] + p.b₁ * log(x[1]) + p.b₂ * log(x[2])
 
-deg_sys = DegenerateLagrangianSystem(ϑ(x, sparams) ⋅ v, H(x, sparams), t, x, v, sparams)
+deg_sys = EulerLagrange.DegenerateLagrangianSystem(ϑ(x, sparams) ⋅ v, H(x, sparams), t, x, v, sparams)
 
 tspan = (0.0, 10.0)
 tstep = 0.01
