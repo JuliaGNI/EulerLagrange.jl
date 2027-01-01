@@ -126,8 +126,9 @@ sol = integrate(lprob, Gauss(1))
 
 Defining the double-pendulum Hamiltonian $H(\theta_1, \theta_2, p_1, p_2)$ symbolically with
 `hamiltonian_variables(2)`, `symbolize(params)`, and `EulerLagrange.HamiltonianSystem` compiles
-both a `HODEProblem` for symplectic integration (`Gauss(2)`) and the compiled vector field
-`functions(ham_sys).ż` for classical `RK4()` with no hand-derived equations of motion:
+the equations of motion automatically: wrapping `ham_sys` in `HODEProblem` drives symplectic
+`Gauss(2)`, while passing `functions(ham_sys).ż` to `ODEProblem` drives classical `RK4()` with no
+hand-derived derivatives:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://juliagni.github.io/GeometricFigures.jl/animations/euler_lagrange/double_pendulum_dark.webp">

@@ -11,7 +11,13 @@ using CairoMakie
 using EulerLagrange
 using GeometricIntegrators
 
-const IMG2WEBP = something(Sys.which("img2webp"), "/opt/homebrew/bin/img2webp")
+function find_img2webp()
+    path = Sys.which("img2webp")
+    path !== nothing && return path
+    fallback = "/opt/homebrew/bin/img2webp"
+    isfile(fallback) && return fallback
+    error("img2webp not found on PATH (or at $fallback); install webp or pass --keyframes-only.")
+end
 
 struct ThemeSpec
     name::String
@@ -68,8 +74,8 @@ function parse_args(args)
             error("Unknown argument: $(args[i])")
         end
     end
-    results_dir === nothing &&
-        error("Pass --results-dir <dir> to specify the output directory.")
+    (results_dir === nothing || isempty(results_dir)) &&
+        error("Pass --results-dir <dir> to specify a non-empty output directory.")
     return (; results_dir, keyframes_only)
 end
 
@@ -135,7 +141,9 @@ function build_header!(
     return header
 end
 
-function encode_webp(frames::Vector{String}, outpath::String, fps::Int)
+function encode_webp(
+        frames::Vector{String}, outpath::String, fps::Int;
+        img2webp::String = find_img2webp())
     ms = round(Int, 1000 / fps)
     cmd_args = String["-loop", "0"]
     for (idx, f) in enumerate(frames)
@@ -143,7 +151,7 @@ function encode_webp(frames::Vector{String}, outpath::String, fps::Int)
         push!(cmd_args, "-d", string(d), "-mixed", "-q", "82", "-m", "4", f)
     end
     push!(cmd_args, "-o", outpath)
-    run(`$IMG2WEBP $cmd_args`)
+    run(`$img2webp $cmd_args`)
     return outpath
 end
 
@@ -219,7 +227,9 @@ function compute_double_pendulum()
     return (; ts, params, xy_geo, xy_rk4, err_geo, err_rk4, Δt)
 end
 
-function render_double_pendulum(data, th::ThemeSpec, outdir::String; keyframes_only::Bool)
+function render_double_pendulum(
+        data, th::ThemeSpec, outdir::String;
+        keyframes_only::Bool, img2webp::String = "")
     n_total = length(data.ts)
     frame_indices = unique(round.(Int, range(1, n_total; length = 200)))
     n_frames = length(frame_indices)
@@ -369,6 +379,7 @@ function render_double_pendulum(data, th::ThemeSpec, outdir::String; keyframes_o
         return out
     end
 
+    img2webp_bin = isempty(img2webp) ? find_img2webp() : img2webp
     out = joinpath(outdir, "double_pendulum_$(th.name).webp")
     mktempdir() do frame_dir
         frame_paths = String[]
@@ -378,16 +389,18 @@ function render_double_pendulum(data, th::ThemeSpec, outdir::String; keyframes_o
             save(fp, fig; px_per_unit = 1.25)
             push!(frame_paths, fp)
         end
-        encode_webp(frame_paths, out, 24)
+        encode_webp(frame_paths, out, 24; img2webp = img2webp_bin)
     end
     return out
 end
 
 function main(args = ARGS)
     opts = parse_args(args)
+    img2webp = opts.keyframes_only ? "" : find_img2webp()
     data = compute_double_pendulum()
     for th in (DARK_THEME, LIGHT_THEME)
-        out = render_double_pendulum(data, th, opts.results_dir; keyframes_only = opts.keyframes_only)
+        out = render_double_pendulum(
+            data, th, opts.results_dir; keyframes_only = opts.keyframes_only, img2webp)
         println("Wrote ", out, " (", round(filesize(out) / 1024; digits = 1), " KiB)")
     end
 end
