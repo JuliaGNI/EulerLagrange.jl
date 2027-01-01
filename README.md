@@ -122,6 +122,28 @@ dprob = LDAEProblem(deg_sys, tspan, tstep, q₀, p₀, λ₀; parameters = param
 sol = integrate(lprob, Gauss(1))
 ```
 
+## Example: Symbolically Derived Double Pendulum
+
+Defining the double-pendulum Hamiltonian $H(\theta_1, \theta_2, p_1, p_2)$ symbolically with
+`hamiltonian_variables(2)`, `symbolize(params)`, and `EulerLagrange.HamiltonianSystem` compiles
+the equations of motion automatically: wrapping `ham_sys` in `HODEProblem` drives symplectic
+`Gauss(2)`, while passing `functions(ham_sys).ż` to `ODEProblem` drives classical `RK4()` with no
+hand-derived derivatives:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://juliagni.github.io/GeometricFigures.jl/animations/euler_lagrange/double_pendulum_dark.webp">
+  <source media="(prefers-color-scheme: light)" srcset="https://juliagni.github.io/GeometricFigures.jl/animations/euler_lagrange/double_pendulum_light.webp">
+  <img alt="Chaotic double pendulum symbolically compiled with EulerLagrange.HamiltonianSystem: symplectic Gauss(2) keeps normalized energy error bounded near 1e-5 with no secular drift, while explicit RK4 drifts steadily upward by orders of magnitude." src="https://juliagni.github.io/GeometricFigures.jl/animations/euler_lagrange/double_pendulum_light.webp" width="100%">
+</picture>
+
+Reproduce this animation from the repository root (requiring `img2webp` on `PATH`, or pass
+`--keyframes-only` for static PNGs):
+
+```sh
+julia --startup-file=no --project=docs -e 'using Pkg; Pkg.instantiate()'
+julia --startup-file=no --project=docs scripts/readme_animations.jl --results-dir results
+```
+
 ## Code Generation Options and Inspection
 
 All three system constructors (`LagrangianSystem`, `DegenerateLagrangianSystem`, `HamiltonianSystem`) accept four keyword arguments controlling symbolic preprocessing and code generation:
